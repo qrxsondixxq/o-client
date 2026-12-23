@@ -316,13 +316,16 @@ index 0000000..1a9ecba
 +
 +#endif
 diff --git a/src/game/client/components/players.cpp b/src/game/client/components/players.cpp
-index 0000000..0000000 100644
+index 1111111..2222222 100644
 --- a/src/game/client/components/players.cpp
 +++ b/src/game/client/components/players.cpp
-@@ -1,3 +1,4 @@
+@@ -13,6 +13,7 @@
+ #include <engine/client/enums.h>
+ #include <engine/demo.h>
 +#include <engine/friends.h>
- #include "players.h"
-@@ -866,7 +867,58 @@ void CPlayers::RenderPlayer(
+ #include <engine/graphics.h>
+ #include <engine/shared/config.h>
+@@ -861,4 +861,60 @@
  		RenderTools()->RenderTee(&State, &RenderInfo, Player.m_Emote, Direction, ShadowPosition, g_Config.m_ClUnpredictedShadowAlpha / 100.f); // render ghost
  	}
  
@@ -380,7 +383,8 @@ index 0000000..0000000 100644
 +		}
 +	}
 +
- 	RenderTools()->RenderTee(&State, &RenderInfo, Player.m_Emote, Direction, Position, Alpha);
+ 	RenderTools()->RenderTee(&State, &RenderInfo, Player.m_Emote, Direction, Position, Alpha)
+
 diff --git a/src/game/client/gameclient.cpp b/src/game/client/gameclient.cpp
 index 368e25d..8e5c69a 100644
 --- a/src/game/client/gameclient.cpp
