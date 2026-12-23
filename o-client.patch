@@ -55,31 +55,50 @@ index a757bbc..980c680 100644
  	m_DrawableHeight = m_ScreenHeight;
  	AddBackEndWarningIfExists();
 diff --git a/src/engine/shared/config_variables.h b/src/engine/shared/config_variables.h
-index a714bf6..f87e07e 100644
+index a714bf6..032e292 100644
 --- a/src/engine/shared/config_variables.h
 +++ b/src/engine/shared/config_variables.h
-@@ -11,6 +11,20 @@
+@@ -11,6 +11,39 @@
  #define MACRO_CONFIG_STR(Name, ScriptName, Len, Def, Save, Desc)
  #endif
  
 +// O-Client
++MACRO_CONFIG_INT(OcLanguage, oc_language, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: language of the O-Client tab: 0 English, 1 Russian, 2 Spanish")
 +MACRO_CONFIG_INT(OcTeeArrows, oc_tee_arrows, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: show arrows pointing to off-screen tees")
 +MACRO_CONFIG_INT(OcTeeArrowsRange, oc_tee_arrows_range, 60, 10, 300, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: max distance to tees marked by arrows, in tiles")
-+MACRO_CONFIG_COL(OcTeeArrowsColor, oc_tee_arrows_color, 65408, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: tee arrow color")
-+MACRO_CONFIG_INT(OcTeeGlow, oc_tee_glow, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: highlight tees")
-+MACRO_CONFIG_INT(OcTeeHalo, oc_tee_halo, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: render halo above tees")
-+MACRO_CONFIG_INT(OcGlowFriends, oc_glow_friends, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: highlight friends")
-+MACRO_CONFIG_INT(OcGlowEnemies, oc_glow_enemies, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: highlight enemies")
-+MACRO_CONFIG_INT(OcGlowOpacity, oc_glow_opacity, 70, 0, 100, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: highlight opacity")
-+MACRO_CONFIG_COL(OcGlowColor, oc_glow_color, 65408, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: default highlight color")
-+MACRO_CONFIG_COL(OcFriendColor, oc_friend_color, 5635925, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: friend highlight color")
-+MACRO_CONFIG_COL(OcEnemyColor, oc_enemy_color, 65408, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: enemy highlight color")
-+MACRO_CONFIG_INT(OcLanguage, oc_language, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client language: 0 English, 1 Russian, 2 Spanish")
++MACRO_CONFIG_INT(OcArrowsRadius, oc_arrows_radius, 90, 40, 200, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: distance of the arrows from the own tee")
++MACRO_CONFIG_INT(OcArrowsSize, oc_arrows_size, 20, 10, 40, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: arrow size")
++MACRO_CONFIG_INT(OcArrowsOpacity, oc_arrows_opacity, 90, 10, 100, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: arrow opacity")
++MACRO_CONFIG_COL(OcTeeArrowsColor, oc_tee_arrows_color, 65408, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: arrow color")
++MACRO_CONFIG_INT(OcTrail, oc_trail, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: show trails")
++MACRO_CONFIG_INT(OcTrailAll, oc_trail_all, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: trails for all players")
++MACRO_CONFIG_INT(OcTrailRainbow, oc_trail_rainbow, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: rainbow trails")
++MACRO_CONFIG_INT(OcTrailLength, oc_trail_length, 500, 100, 2000, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: trail lifetime in milliseconds")
++MACRO_CONFIG_INT(OcTrailWidth, oc_trail_width, 16, 2, 40, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: trail width")
++MACRO_CONFIG_INT(OcTrailOpacity, oc_trail_opacity, 70, 10, 100, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: trail opacity")
++MACRO_CONFIG_COL(OcTrailColor, oc_trail_color, 12582784, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: trail color")
++MACRO_CONFIG_INT(OcTeeGlow, oc_tee_glow, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: player glow")
++MACRO_CONFIG_INT(OcGlowAll, oc_glow_all, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: glow for all players")
++MACRO_CONFIG_INT(OcGlowSize, oc_glow_size, 22, 6, 60, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: glow size")
++MACRO_CONFIG_INT(OcGlowOpacity, oc_glow_opacity, 60, 10, 100, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: glow opacity")
++MACRO_CONFIG_COL(OcGlowColor, oc_glow_color, 8912768, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: glow color")
++MACRO_CONFIG_INT(OcTeeHalo, oc_tee_halo, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: halo above the tee")
++MACRO_CONFIG_INT(OcHaloAll, oc_halo_all, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: halo for all players")
++MACRO_CONFIG_INT(OcHaloOpacity, oc_halo_opacity, 100, 10, 100, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: halo opacity")
++MACRO_CONFIG_COL(OcHaloColor, oc_halo_color, 2228096, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: halo color")
++MACRO_CONFIG_COL(OcFriendColor, oc_friend_color, 5635968, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: friend color")
++MACRO_CONFIG_COL(OcEnemyColor, oc_enemy_color, 65408, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: enemy color")
++MACRO_CONFIG_INT(OcTabHighlight, oc_tab_highlight, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: highlight friends and enemies in the scoreboard")
++MACRO_CONFIG_INT(OcTabOpacity, oc_tab_opacity, 40, 10, 100, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: scoreboard highlight opacity")
++MACRO_CONFIG_INT(OcRelationGlow, oc_relation_glow, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: glow for friends and enemies")
++MACRO_CONFIG_INT(OcRelationOpacity, oc_relation_opacity, 70, 10, 100, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: friend and enemy glow opacity")
++MACRO_CONFIG_INT(OcEnemyMute, oc_enemy_mute, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: hide chat messages of enemies")
++MACRO_CONFIG_INT(OcAim45Always, oc_aim45_always, 0, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: restrict aim to 45 degree steps")
 +
  // client
  MACRO_CONFIG_INT(ClPredict, cl_predict, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Predict client movements")
  MACRO_CONFIG_INT(ClPredictDummy, cl_predict_dummy, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Predict dummy movements")
-@@ -227,7 +232,7 @@ MACRO_CONFIG_STR(ClDummy7SkinEyes, dummy7_skin_eyes, protocol7::MAX_SKIN_ARRAY_S
+@@ -227,7 +260,7 @@ MACRO_CONFIG_STR(ClDummy7SkinEyes, dummy7_skin_eyes, protocol7::MAX_SKIN_ARRAY_S
  // MACRO_CONFIG_STR(ClCensorUrl, cl_censor_url, 100, "https://info.ddnet.org/censor.json", CFGFLAG_CLIENT | CFGFLAG_SAVE, "URL used to download words to censor (must start with https://)")
  
  MACRO_CONFIG_INT(UiPage, ui_page, 6, 6, 13, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Interface page")
@@ -88,19 +107,143 @@ index a714bf6..f87e07e 100644
  MACRO_CONFIG_INT(UiToolboxPage, ui_toolbox_page, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Toolbox page")
  MACRO_CONFIG_STR(UiServerAddress, ui_server_address, 1024, "localhost:8303", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_INSENSITIVE, "Interface server address")
  MACRO_CONFIG_INT(UiMousesens, ui_mousesens, 200, 1, 100000, CFGFLAG_SAVE | CFGFLAG_CLIENT, "Mouse sensitivity for menus/editor")
+diff --git a/src/game/client/components/chat.cpp b/src/game/client/components/chat.cpp
+index f44bc2f..fb237a6 100644
+--- a/src/game/client/components/chat.cpp
++++ b/src/game/client/components/chat.cpp
+@@ -685,7 +685,7 @@ void CChat::AddLine(int ClientId, int Team, const char *pLine)
+ 					  GameClient()->m_aClients[ClientId].m_ChatIgnore ||
+ 					  (GameClient()->m_Snap.m_LocalClientId != ClientId && g_Config.m_ClShowChatFriends && !GameClient()->m_aClients[ClientId].m_Friend) ||
+ 					  (GameClient()->m_Snap.m_LocalClientId != ClientId && g_Config.m_ClShowChatTeamMembersOnly && GameClient()->IsOtherTeam(ClientId) && GameClient()->m_Teams.Team(GameClient()->m_Snap.m_LocalClientId) != TEAM_FLOCK) ||
+-					  (GameClient()->m_Snap.m_LocalClientId != ClientId && GameClient()->m_aClients[ClientId].m_Foe))))
++					  (GameClient()->m_Snap.m_LocalClientId != ClientId && GameClient()->m_aClients[ClientId].m_Foe && g_Config.m_OcEnemyMute))))
+ 		return;
+ 
+ 	// trim right and set maximum length to 256 utf8-characters
+diff --git a/src/game/client/components/controls.cpp b/src/game/client/components/controls.cpp
+index fdefe64..f98fa6a 100644
+--- a/src/game/client/components/controls.cpp
++++ b/src/game/client/components/controls.cpp
+@@ -21,6 +21,7 @@
+ #include <game/localization.h>
+ 
+ #include <algorithm>
++#include <cmath>
+ 
+ CControls::CControls()
+ {
+@@ -37,6 +38,10 @@ void CControls::OnReset()
+ 	ResetInput(0);
+ 	ResetInput(1);
+ 
++	m_OcDummyLeft = 0;
++	m_OcDummyRight = 0;
++	m_OcAim45Held = 0;
++
+ 	std::fill(std::begin(m_aAmmoCount), std::end(m_aAmmoCount), 0);
+ 
+ 	m_LastSendTime = 0;
+@@ -181,6 +186,20 @@ void CControls::OnConsoleInit()
+ 		Console()->Register("+prevweapon", "", CFGFLAG_CLIENT, ConKeyInputNextPrevWeapon, &s_Set, "Switch to previous weapon");
+ 	}
+ 
++	// O-Client commands
++	{
++		static CInputState s_State = {this, {&m_OcDummyLeft, &m_OcDummyLeft}, false};
++		Console()->Register("+oc_dummy_left", "", CFGFLAG_CLIENT, ConKeyInputState, &s_State, "O-Client: move the dummy left");
++	}
++	{
++		static CInputState s_State = {this, {&m_OcDummyRight, &m_OcDummyRight}, false};
++		Console()->Register("+oc_dummy_right", "", CFGFLAG_CLIENT, ConKeyInputState, &s_State, "O-Client: move the dummy right");
++	}
++	{
++		static CInputState s_State = {this, {&m_OcAim45Held, &m_OcAim45Held}, false};
++		Console()->Register("+oc_aim45", "", CFGFLAG_CLIENT, ConKeyInputState, &s_State, "O-Client: restrict aim to 45 degree steps");
++	}
++
+ 	Console()->Register("tp_to_cursor", "", CFGFLAG_CLIENT, ConTpToCursor, this, "Practice: teleport yourself to your cursor");
+ 	Console()->Register("tp_dummy_to_cursor", "", CFGFLAG_CLIENT, ConTpDummyToCursor, this, "Practice: teleport the other tee to your cursor");
+ }
+@@ -238,6 +257,21 @@ void CControls::OnMessage(int Msg, void *pRawMsg)
+ 	}
+ }
+ 
++vec2 CControls::OcAimPos() const
++{
++	const vec2 MousePos = m_aMousePos[g_Config.m_ClDummy];
++	if((!m_OcAim45Held && !g_Config.m_OcAim45Always) || GameClient()->m_Snap.m_SpecInfo.m_Active)
++		return MousePos;
++
++	const int Step = round_to_int(std::atan2(MousePos.y, MousePos.x) / (pi / 4.0f));
++	static const int s_aaDirections[8][2] = {{1, 0}, {1, 1}, {0, 1}, {-1, 1}, {-1, 0}, {-1, -1}, {0, -1}, {1, -1}};
++	const int *pDirection = s_aaDirections[((Step % 8) + 8) % 8];
++	const bool Diagonal = pDirection[0] != 0 && pDirection[1] != 0;
++	// same integer length on both axes, so that diagonals are exactly 45 degrees
++	const float Length = round_to_int(length(MousePos) / (Diagonal ? std::sqrt(2.0f) : 1.0f));
++	return vec2(pDirection[0] * Length, pDirection[1] * Length);
++}
++
+ int CControls::SnapInput(int *pData)
+ {
+ 	// update player state
+@@ -302,6 +336,14 @@ int CControls::SnapInput(int *pData)
+ 			m_aMousePosOnAction[g_Config.m_ClDummy] = vec2(0.0f, 0.0f);
+ 		}
+ 
++		// O-Client: 45 degree aim
++		if(m_OcAim45Held || g_Config.m_OcAim45Always)
++		{
++			const vec2 AimPos = OcAimPos();
++			m_aInputData[g_Config.m_ClDummy].m_TargetX = (int)AimPos.x;
++			m_aInputData[g_Config.m_ClDummy].m_TargetY = (int)AimPos.y;
++		}
++
+ 		if(!m_aInputData[g_Config.m_ClDummy].m_TargetX && !m_aInputData[g_Config.m_ClDummy].m_TargetY)
+ 		{
+ 			m_aInputData[g_Config.m_ClDummy].m_TargetX = 1;
+@@ -427,7 +469,7 @@ void CControls::OnRender()
+ 		// make sure to compensate for smooth dyncam to ensure the cursor stays still in world space if zoomed
+ 		vec2 DyncamOffsetDelta = GameClient()->m_Camera.m_DyncamTargetCameraOffset - GameClient()->m_Camera.m_aDyncamCurrentCameraOffset[g_Config.m_ClDummy];
+ 		float Zoom = GameClient()->m_Camera.m_Zoom;
+-		m_aTargetPos[g_Config.m_ClDummy] = GameClient()->m_LocalCharacterPos + m_aMousePos[g_Config.m_ClDummy] - DyncamOffsetDelta + DyncamOffsetDelta / Zoom;
++		m_aTargetPos[g_Config.m_ClDummy] = GameClient()->m_LocalCharacterPos + OcAimPos() - DyncamOffsetDelta + DyncamOffsetDelta / Zoom;
+ 	}
+ 	else if(GameClient()->m_Snap.m_SpecInfo.m_Active && GameClient()->m_Snap.m_SpecInfo.m_UsePosition)
+ 	{
+diff --git a/src/game/client/components/controls.h b/src/game/client/components/controls.h
+index 7de26fe..8b44279 100644
+--- a/src/game/client/components/controls.h
++++ b/src/game/client/components/controls.h
+@@ -41,6 +41,13 @@ public:
+ 	int m_aInputDirectionRight[NUM_DUMMIES];
+ 	int m_aShowHookColl[NUM_DUMMIES];
+ 
++	// O-Client
++	int m_OcDummyLeft = 0;
++	int m_OcDummyRight = 0;
++	int m_OcAim45Held = 0;
++	// mouse position of the active tee, snapped to 45 degree steps if enabled
++	vec2 OcAimPos() const;
++
+ 	CControls();
+ 	int Sizeof() const override { return sizeof(*this); }
+ 
 diff --git a/src/game/client/components/menus.h b/src/game/client/components/menus.h
-index 479b8bc..c89bed4 100644
+index 479b8bc..cf3b09f 100644
 --- a/src/game/client/components/menus.h
 +++ b/src/game/client/components/menus.h
-@@ -581,6 +581,7 @@ protected:
+@@ -581,6 +581,10 @@ protected:
  
  	// found in menus_settings_ddnet.cpp
  	void RenderSettingsDDNet(CUIRect MainView);
 +	void RenderSettingsOClient(CUIRect MainView);
++	void RenderOClientVisuals(CUIRect MainView);
++	void RenderOClientPlayers(CUIRect MainView);
++	void RenderOClientBinds(CUIRect MainView);
  
  	// found in menus_settings_general.cpp
  	void RenderSettingsGeneral(CUIRect MainView);
-@@ -717,6 +718,7 @@ public:
+@@ -717,6 +721,7 @@ public:
  		SETTINGS_DDNET,
  		SETTINGS_ASSETS,
  		SETTINGS_CREDITS,
@@ -136,89 +279,363 @@ index 1efc771..d2da101 100644
  		dbg_assert_failed("ui_settings_page invalid");
 diff --git a/src/game/client/components/menus_settings_o_client.cpp b/src/game/client/components/menus_settings_o_client.cpp
 new file mode 100644
-index 0000000..0000000
+index 0000000..129f36c
 --- /dev/null
 +++ b/src/game/client/components/menus_settings_o_client.cpp
-@@ -0,0 +1,73 @@
+@@ -0,0 +1,347 @@
 +#include "menus.h"
 +
++#include <base/str.h>
++
++#include <engine/friends.h>
 +#include <engine/shared/config.h>
 +
 +#include <game/client/gameclient.h>
 +#include <game/client/ui.h>
-+#include <game/localization.h>
++#include <game/client/ui_scrollregion.h>
 +
 +namespace
 +{
-+const char *OClientText(int Language, const char *pEnglish, const char *pRussian, const char *pSpanish)
++constexpr float ROW = 20.0f;
++constexpr float GAP = 2.0f;
++
++const char *Tr(const char *pEnglish, const char *pRussian, const char *pSpanish)
 +{
-+	return Language == 1 ? pRussian : Language == 2 ? pSpanish : pEnglish;
++	return g_Config.m_OcLanguage == 1 ? pRussian : g_Config.m_OcLanguage == 2 ? pSpanish : pEnglish;
++}
++
++CUIRect NextRow(CUIRect *pView)
++{
++	CUIRect Row;
++	pView->HSplitTop(ROW, &Row, pView);
++	pView->HSplitTop(GAP, nullptr, pView);
++	return Row;
 +}
 +}
 +
 +void CMenus::RenderSettingsOClient(CUIRect MainView)
 +{
-+	CUIRect Label, Button;
-+	const int Language = g_Config.m_OcLanguage;
-+	static CButtonContainer s_Language;
-+	MainView.HSplitTop(22.0f, &Button, &MainView);
-+	Button.VSplitLeft(100.0f, &Label, &Button);
-+	Ui()->DoLabel(&Label, "Language", 14.0f, TEXTALIGN_ML);
++	static int s_Page = 0;
++	static CButtonContainer s_aPageButtons[3];
++	static CButtonContainer s_aLanguageButtons[3];
++
++	// page tabs on the left, languages on the right
++	CUIRect TopBar, Pages, Languages, Button;
++	MainView.HSplitTop(24.0f, &TopBar, &MainView);
++	MainView.HSplitTop(8.0f, nullptr, &MainView);
++	TopBar.VSplitMid(&Pages, &Languages, 20.0f);
++
++	const char *apPages[] = {Tr("Visuals", "Визуал", "Visuales"), Tr("Players", "Игроки", "Jugadores"), Tr("Binds", "Бинды", "Teclas")};
++	const float PageWidth = Pages.w / 3.0f;
++	for(int i = 0; i < 3; i++)
++	{
++		Pages.VSplitLeft(PageWidth, &Button, &Pages);
++		const int Corners = i == 0 ? IGraphics::CORNER_L : i == 2 ? IGraphics::CORNER_R : IGraphics::CORNER_NONE;
++		if(DoButton_Menu(&s_aPageButtons[i], apPages[i], s_Page == i, &Button, BUTTONFLAG_LEFT, nullptr, Corners))
++			s_Page = i;
++	}
++
 +	const char *apLanguages[] = {"English", "Русский", "Español"};
-+	if(DoButton_Menu(&s_Language, apLanguages[Language], 0, &Button))
-+		g_Config.m_OcLanguage = (Language + 1) % 3;
++	const float LanguageWidth = Languages.w / 3.0f;
++	for(int i = 0; i < 3; i++)
++	{
++		Languages.VSplitLeft(LanguageWidth, &Button, &Languages);
++		const int Corners = i == 0 ? IGraphics::CORNER_L : i == 2 ? IGraphics::CORNER_R : IGraphics::CORNER_NONE;
++		if(DoButton_Menu(&s_aLanguageButtons[i], apLanguages[i], g_Config.m_OcLanguage == i, &Button, BUTTONFLAG_LEFT, nullptr, Corners))
++			g_Config.m_OcLanguage = i;
++	}
 +
-+	MainView.HSplitTop(8.0f, nullptr, &MainView);
-+	MainView.HSplitTop(30.0f, &Label, &MainView);
-+	Ui()->DoLabel(&Label, "O-Client", 20.0f, TEXTALIGN_ML);
++	if(s_Page == 0)
++		RenderOClientVisuals(MainView);
++	else if(s_Page == 1)
++		RenderOClientPlayers(MainView);
++	else
++		RenderOClientBinds(MainView);
++}
 +
-+	MainView.HSplitTop(22.0f, &Button, &MainView);
-+	if(DoButton_CheckBox(&g_Config.m_OcTeeArrows, OClientText(Language, "Off-screen Tee arrows", "Стрелки на Tee за экраном", "Flechas para Tee fuera de pantalla"), g_Config.m_OcTeeArrows, &Button))
-+		g_Config.m_OcTeeArrows ^= 1;
++void CMenus::RenderOClientVisuals(CUIRect MainView)
++{
++	CUIRect Left, Right, Row;
++	MainView.VSplitMid(&Left, &Right, 20.0f);
 +
-+	MainView.HSplitTop(22.0f, &Button, &MainView);
-+	Ui()->DoScrollbarOption(&g_Config.m_OcTeeArrowsRange, &g_Config.m_OcTeeArrowsRange, &Button, OClientText(Language, "Arrow range (tiles)", "Дальность стрелок (блоки)", "Alcance de flechas (bloques)"), 10, 300);
++	auto &&Header = [&](CUIRect *pView, const char *pText) {
++		pView->HSplitTop(6.0f, nullptr, pView);
++		Row = NextRow(pView);
++		Ui()->DoLabel(&Row, pText, 16.0f, TEXTALIGN_ML);
++	};
++	auto &&CheckBox = [&](CUIRect *pView, int *pValue, const char *pText) {
++		Row = NextRow(pView);
++		if(DoButton_CheckBox(pValue, pText, *pValue, &Row))
++			*pValue ^= 1;
++	};
++	auto &&Slider = [&](CUIRect *pView, int *pValue, const char *pText, int Min, int Max) {
++		Row = NextRow(pView);
++		Ui()->DoScrollbarOption(pValue, pValue, &Row, pText, Min, Max);
++	};
++	auto &&Color = [&](CUIRect *pView, CButtonContainer *pReset, unsigned *pValue, unsigned Default) {
++		DoLine_ColorPicker(pReset, 22.0f, 13.0f, GAP, pView, Tr("Color", "Цвет", "Color"), pValue, color_cast<ColorRGBA>(ColorHSLA(Default)), false);
++	};
 +
-+	MainView.HSplitTop(8.0f, nullptr, &MainView);
-+	static CButtonContainer s_ArrowColor;
-+	DoLine_ColorPicker(&s_ArrowColor, 25.0f, 13.0f, 5.0f, &MainView, OClientText(Language, "Arrow color", "Цвет стрелки", "Color de flecha"), &g_Config.m_OcTeeArrowsColor, ColorRGBA(1.0f, 0.0f, 0.0f, 1.0f), false);
++	const char *pOpacity = Tr("Opacity", "Прозрачность", "Opacidad");
++	const char *pEveryone = Tr("For all players", "Для всех игроков", "Para todos");
 +
-+	MainView.HSplitTop(8.0f, nullptr, &MainView);
-+	MainView.HSplitTop(22.0f, &Button, &MainView);
-+	if(DoButton_CheckBox(&g_Config.m_OcTeeGlow, OClientText(Language, "Player glow", "Подсветка игроков", "Brillo de jugadores"), g_Config.m_OcTeeGlow, &Button))
-+		g_Config.m_OcTeeGlow ^= 1;
++	static CButtonContainer s_ArrowColor, s_TrailColor, s_GlowColor, s_HaloColor;
 +
-+	MainView.HSplitTop(22.0f, &Button, &MainView);
-+	if(DoButton_CheckBox(&g_Config.m_OcTeeHalo, OClientText(Language, "3D halo above Tee", "3D-нимб над Tee", "Halo 3D sobre Tee"), g_Config.m_OcTeeHalo, &Button))
-+		g_Config.m_OcTeeHalo ^= 1;
++	Header(&Left, Tr("Arrows", "Стрелки", "Flechas"));
++	CheckBox(&Left, &g_Config.m_OcTeeArrows, Tr("Off-screen Tee arrows", "Стрелки на Tee за экраном", "Flechas fuera de pantalla"));
++	Slider(&Left, &g_Config.m_OcTeeArrowsRange, Tr("Range (tiles)", "Дальность (блоки)", "Alcance (bloques)"), 10, 300);
++	Slider(&Left, &g_Config.m_OcArrowsRadius, Tr("Radius", "Радиус", "Radio"), 40, 200);
++	Slider(&Left, &g_Config.m_OcArrowsSize, Tr("Size", "Размер", "Tamaño"), 10, 40);
++	Slider(&Left, &g_Config.m_OcArrowsOpacity, pOpacity, 10, 100);
++	Color(&Left, &s_ArrowColor, &g_Config.m_OcTeeArrowsColor, 65408);
 +
-+	MainView.HSplitTop(22.0f, &Button, &MainView);
-+	if(DoButton_CheckBox(&g_Config.m_OcGlowFriends, OClientText(Language, "Highlight friends", "Подсвечивать друзей", "Resaltar amigos"), g_Config.m_OcGlowFriends, &Button))
-+		g_Config.m_OcGlowFriends ^= 1;
++	Header(&Left, Tr("Trails", "Трейлы", "Estelas"));
++	CheckBox(&Left, &g_Config.m_OcTrail, Tr("Trails", "Трейлы", "Estelas"));
++	CheckBox(&Left, &g_Config.m_OcTrailAll, pEveryone);
++	CheckBox(&Left, &g_Config.m_OcTrailRainbow, Tr("Rainbow", "Радуга", "Arcoíris"));
++	Slider(&Left, &g_Config.m_OcTrailLength, Tr("Length (ms)", "Длина (мс)", "Duración (ms)"), 100, 2000);
++	Slider(&Left, &g_Config.m_OcTrailWidth, Tr("Width", "Ширина", "Ancho"), 2, 40);
++	Slider(&Left, &g_Config.m_OcTrailOpacity, pOpacity, 10, 100);
++	Color(&Left, &s_TrailColor, &g_Config.m_OcTrailColor, 12582784);
 +
-+	MainView.HSplitTop(22.0f, &Button, &MainView);
-+	if(DoButton_CheckBox(&g_Config.m_OcGlowEnemies, OClientText(Language, "Highlight enemies", "Подсвечивать врагов", "Resaltar enemigos"), g_Config.m_OcGlowEnemies, &Button))
-+		g_Config.m_OcGlowEnemies ^= 1;
++	Header(&Right, Tr("Player glow", "Свечение игрока", "Brillo"));
++	CheckBox(&Right, &g_Config.m_OcTeeGlow, Tr("Glow", "Свечение", "Brillo"));
++	CheckBox(&Right, &g_Config.m_OcGlowAll, pEveryone);
++	Slider(&Right, &g_Config.m_OcGlowSize, Tr("Size", "Размер", "Tamaño"), 6, 60);
++	Slider(&Right, &g_Config.m_OcGlowOpacity, pOpacity, 10, 100);
++	Color(&Right, &s_GlowColor, &g_Config.m_OcGlowColor, 8912768);
 +
-+	MainView.HSplitTop(22.0f, &Button, &MainView);
-+	Ui()->DoScrollbarOption(&g_Config.m_OcGlowOpacity, &g_Config.m_OcGlowOpacity, &Button, OClientText(Language, "Glow opacity", "Прозрачность подсветки", "Opacidad del brillo"), 0, 100);
++	Header(&Right, Tr("Halo", "Нимб", "Halo"));
++	CheckBox(&Right, &g_Config.m_OcTeeHalo, Tr("3D halo above Tee", "3D-нимб над Tee", "Halo 3D sobre el Tee"));
++	CheckBox(&Right, &g_Config.m_OcHaloAll, pEveryone);
++	Slider(&Right, &g_Config.m_OcHaloOpacity, pOpacity, 10, 100);
++	Color(&Right, &s_HaloColor, &g_Config.m_OcHaloColor, 2228096);
++}
 +
-+	static CButtonContainer s_GlowColor;
-+	DoLine_ColorPicker(&s_GlowColor, 25.0f, 13.0f, 5.0f, &MainView, OClientText(Language, "Default glow color", "Цвет обычной подсветки", "Color de brillo normal"), &g_Config.m_OcGlowColor, ColorRGBA(1.0f, 0.0f, 0.0f, 1.0f), false);
-+	static CButtonContainer s_FriendColor;
-+	DoLine_ColorPicker(&s_FriendColor, 25.0f, 13.0f, 5.0f, &MainView, OClientText(Language, "Friend color", "Цвет друзей", "Color de amigos"), &g_Config.m_OcFriendColor, ColorRGBA(0.2f, 0.8f, 0.4f, 1.0f), false);
-+	static CButtonContainer s_EnemyColor;
-+	DoLine_ColorPicker(&s_EnemyColor, 25.0f, 13.0f, 5.0f, &MainView, OClientText(Language, "Enemy color", "Цвет врагов", "Color de enemigos"), &g_Config.m_OcEnemyColor, ColorRGBA(1.0f, 0.2f, 0.2f, 1.0f), false);
++void CMenus::RenderOClientPlayers(CUIRect MainView)
++{
++	IFriends *pFriends = GameClient()->Friends();
++	IFriends *pFoes = GameClient()->Foes();
 +
-+	MainView.HSplitTop(20.0f, &Label, &MainView);
-+	Ui()->DoLabel(&Label, OClientText(Language, "Uses DDNet's editable Friends and Foes lists.", "Используются редактируемые списки друзей и врагов DDNet.", "Usa las listas editables de amigos y enemigos de DDNet."), 11.0f, TEXTALIGN_ML);
++	// a player is either a friend or an enemy, never both
++	auto &&SetRelation = [&](const char *pName, const char *pClan, bool Friend, bool Enemy) {
++		if(Friend)
++			pFriends->AddFriend(pName, pClan);
++		else
++			pFriends->RemoveFriend(pName, pClan);
++		if(Enemy)
++			pFoes->AddFriend(pName, pClan);
++		else
++			pFoes->RemoveFriend(pName, pClan);
++	};
++
++	// settings
++	CUIRect Settings, Left, Right, Row;
++	MainView.HSplitTop(5.0f * (ROW + GAP) + 6.0f, &Settings, &MainView);
++	Settings.VSplitMid(&Left, &Right, 20.0f);
++
++	static CButtonContainer s_FriendColor, s_EnemyColor;
++	DoLine_ColorPicker(&s_FriendColor, 22.0f, 13.0f, GAP, &Left, Tr("Friend color", "Цвет друзей", "Color de amigos"), &g_Config.m_OcFriendColor, color_cast<ColorRGBA>(ColorHSLA(5635968)), false);
++	DoLine_ColorPicker(&s_EnemyColor, 22.0f, 13.0f, GAP, &Left, Tr("Enemy color", "Цвет врагов", "Color de enemigos"), &g_Config.m_OcEnemyColor, color_cast<ColorRGBA>(ColorHSLA(65408)), false);
++	Row = NextRow(&Left);
++	if(DoButton_CheckBox(&g_Config.m_OcTabHighlight, Tr("Highlight in TAB", "Подсветка в табе", "Resaltar en TAB"), g_Config.m_OcTabHighlight, &Row))
++		g_Config.m_OcTabHighlight ^= 1;
++	Row = NextRow(&Left);
++	Ui()->DoScrollbarOption(&g_Config.m_OcTabOpacity, &g_Config.m_OcTabOpacity, &Row, Tr("TAB opacity", "Прозрачность в табе", "Opacidad en TAB"), 10, 100);
++
++	Row = NextRow(&Right);
++	if(DoButton_CheckBox(&g_Config.m_OcRelationGlow, Tr("Glow for friends and enemies", "Свечение друзей и врагов", "Brillo de amigos y enemigos"), g_Config.m_OcRelationGlow, &Row))
++		g_Config.m_OcRelationGlow ^= 1;
++	Row = NextRow(&Right);
++	Ui()->DoScrollbarOption(&g_Config.m_OcRelationOpacity, &g_Config.m_OcRelationOpacity, &Row, Tr("Glow opacity", "Прозрачность свечения", "Opacidad del brillo"), 10, 100);
++	Row = NextRow(&Right);
++	if(DoButton_CheckBox(&g_Config.m_OcEnemyMute, Tr("Hide enemy chat", "Скрывать чат врагов", "Ocultar chat de enemigos"), g_Config.m_OcEnemyMute, &Row))
++		g_Config.m_OcEnemyMute ^= 1;
++
++	// lists: players on the server on the left, saved friends and enemies on the right
++	CUIRect Online, Saved, Title;
++	MainView.VSplitMid(&Online, &Saved, 20.0f);
++
++	const char *pFriend = Tr("Friend", "Друг", "Amigo");
++	const char *pEnemy = Tr("Enemy", "Враг", "Enemigo");
++
++	Title = NextRow(&Online);
++	Ui()->DoLabel(&Title, Tr("Players on the server", "Игроки на сервере", "Jugadores en el servidor"), 14.0f, TEXTALIGN_ML);
++	Online.Draw(ColorRGBA(0.0f, 0.0f, 0.0f, 0.25f), IGraphics::CORNER_ALL, 5.0f);
++	{
++		static CScrollRegion s_ScrollRegion;
++		static CButtonContainer s_aFriendButtons[MAX_CLIENTS];
++		static CButtonContainer s_aEnemyButtons[MAX_CLIENTS];
++		CUIRect View = Online;
++		CScrollRegionParams Params;
++		Params.m_ScrollUnit = 3.0f * (ROW + GAP);
++		s_ScrollRegion.Begin(&View, &Params);
++		for(int i = 0; i < MAX_CLIENTS; i++)
++		{
++			if(!GameClient()->m_Snap.m_apPlayerInfos[i] || GameClient()->m_Snap.m_apPlayerInfos[i]->m_Local)
++				continue;
++			Row = NextRow(&View);
++			if(!s_ScrollRegion.AddRect(Row))
++				continue;
++			const char *pName = GameClient()->m_aClients[i].m_aName;
++			const char *pClan = GameClient()->m_aClients[i].m_aClan;
++			const bool IsFriend = pFriends->IsFriend(pName, pClan, true);
++			const bool IsEnemy = pFoes->IsFriend(pName, pClan, true);
++
++			CUIRect Name, FriendButton, EnemyButton;
++			Row.VSplitRight(70.0f, &Name, &EnemyButton);
++			Name.VSplitRight(72.0f, &Name, &FriendButton);
++			FriendButton.VSplitRight(2.0f, &FriendButton, nullptr);
++			Name.VSplitLeft(5.0f, nullptr, &Name);
++			SLabelProperties Props;
++			Props.m_MaxWidth = Name.w;
++			Props.m_EllipsisAtEnd = true;
++			Ui()->DoLabel(&Name, pName, 13.0f, TEXTALIGN_ML, Props);
++			if(DoButton_Menu(&s_aFriendButtons[i], pFriend, IsFriend, &FriendButton))
++				SetRelation(pName, pClan, !IsFriend, false);
++			if(DoButton_Menu(&s_aEnemyButtons[i], pEnemy, IsEnemy, &EnemyButton))
++				SetRelation(pName, pClan, false, !IsEnemy);
++		}
++		s_ScrollRegion.End();
++	}
++
++	Title = NextRow(&Saved);
++	Ui()->DoLabel(&Title, Tr("My list (add by name)", "Мой список (добавить по нику)", "Mi lista (añadir por nombre)"), 14.0f, TEXTALIGN_ML);
++	{
++		static CLineInputBuffered<MAX_NAME_LENGTH> s_NameInput;
++		static CButtonContainer s_AddFriend, s_AddEnemy;
++		CUIRect Edit, FriendButton, EnemyButton;
++		Row = NextRow(&Saved);
++		Row.VSplitRight(70.0f, &Edit, &EnemyButton);
++		Edit.VSplitRight(72.0f, &Edit, &FriendButton);
++		Edit.VSplitRight(4.0f, &Edit, nullptr);
++		FriendButton.VSplitRight(2.0f, &FriendButton, nullptr);
++		Ui()->DoEditBox(&s_NameInput, &Edit, 12.0f);
++		if(DoButton_Menu(&s_AddFriend, pFriend, 0, &FriendButton) && !s_NameInput.IsEmpty())
++		{
++			SetRelation(s_NameInput.GetString(), "", true, false);
++			s_NameInput.Clear();
++		}
++		if(DoButton_Menu(&s_AddEnemy, pEnemy, 0, &EnemyButton) && !s_NameInput.IsEmpty())
++		{
++			SetRelation(s_NameInput.GetString(), "", false, true);
++			s_NameInput.Clear();
++		}
++	}
++	Saved.Draw(ColorRGBA(0.0f, 0.0f, 0.0f, 0.25f), IGraphics::CORNER_ALL, 5.0f);
++	{
++		static CScrollRegion s_ScrollRegion;
++		static CButtonContainer s_aaRemoveButtons[2][IFriends::MAX_FRIENDS];
++		CUIRect View = Saved;
++		CScrollRegionParams Params;
++		Params.m_ScrollUnit = 3.0f * (ROW + GAP);
++		s_ScrollRegion.Begin(&View, &Params);
++
++		// removing is delayed until the lists are no longer iterated
++		IFriends *pRemoveFrom = nullptr;
++		char aRemoveName[MAX_NAME_LENGTH] = "";
++		char aRemoveClan[MAX_CLAN_LENGTH] = "";
++		for(int List = 0; List < 2; List++)
++		{
++			IFriends *pList = List == 0 ? pFriends : pFoes;
++			for(int i = 0; i < pList->NumFriends(); i++)
++			{
++				Row = NextRow(&View);
++				if(!s_ScrollRegion.AddRect(Row))
++					continue;
++				const CFriendInfo *pInfo = pList->GetFriend(i);
++
++				CUIRect Name, Tag, Remove;
++				Row.VSplitRight(ROW, &Name, &Remove);
++				Name.VSplitRight(72.0f, &Name, &Tag);
++				Name.VSplitLeft(5.0f, nullptr, &Name);
++				char aText[64];
++				if(pInfo->m_aName[0])
++					str_copy(aText, pInfo->m_aName);
++				else
++					str_format(aText, sizeof(aText), "%s: %s", Tr("Clan", "Клан", "Clan"), pInfo->m_aClan);
++				SLabelProperties Props;
++				Props.m_MaxWidth = Name.w;
++				Props.m_EllipsisAtEnd = true;
++				Ui()->DoLabel(&Name, aText, 13.0f, TEXTALIGN_ML, Props);
++				TextRender()->TextColor(GameClient()->m_OClient.RelationColor(List == 0 ? COClient::RELATION_FRIEND : COClient::RELATION_ENEMY));
++				Ui()->DoLabel(&Tag, List == 0 ? pFriend : pEnemy, 12.0f, TEXTALIGN_MC);
++				TextRender()->TextColor(TextRender()->DefaultTextColor());
++				if(DoButton_Menu(&s_aaRemoveButtons[List][i], "×", 0, &Remove))
++				{
++					pRemoveFrom = pList;
++					str_copy(aRemoveName, pInfo->m_aName);
++					str_copy(aRemoveClan, pInfo->m_aClan);
++				}
++			}
++		}
++		s_ScrollRegion.End();
++		if(pRemoveFrom)
++			pRemoveFrom->RemoveFriend(aRemoveName, aRemoveClan);
++	}
++}
++
++void CMenus::RenderOClientBinds(CUIRect MainView)
++{
++	struct CAction
++	{
++		const char *m_pCommand;
++		const char *m_pLabel;
++		CButtonContainer m_Reader;
++		CButtonContainer m_Clear;
++	};
++	static CAction s_aActions[] = {
++		{"+oc_dummy_left", "", {}, {}},
++		{"+oc_dummy_right", "", {}, {}},
++		{"+oc_aim45", "", {}, {}},
++		{"toggle oc_aim45_always 0 1", "", {}, {}},
++	};
++	s_aActions[0].m_pLabel = Tr("Dummy left (hold)", "Дамми влево (удерживать)", "Dummy izquierda (mantener)");
++	s_aActions[1].m_pLabel = Tr("Dummy right (hold)", "Дамми вправо (удерживать)", "Dummy derecha (mantener)");
++	s_aActions[2].m_pLabel = Tr("45° aim (hold)", "Прицел 45° (удерживать)", "Mira 45° (mantener)");
++	s_aActions[3].m_pLabel = Tr("45° aim on/off", "Прицел 45° вкл/выкл", "Mira 45° sí/no");
++
++	CUIRect Row, Label, Reader;
++	for(CAction &Action : s_aActions)
++	{
++		CBindSlot Current = EMPTY_BIND_SLOT;
++		for(int Modifier = 0; Modifier < KeyModifier::COMBINATION_COUNT && Current == EMPTY_BIND_SLOT; Modifier++)
++		{
++			for(int Key = 1; Key < KEY_LAST; Key++)
++			{
++				if(str_comp(GameClient()->m_Binds.Get(Key, Modifier), Action.m_pCommand) == 0)
++				{
++					Current = CBindSlot(Key, Modifier);
++					break;
++				}
++			}
++		}
++
++		Row = NextRow(&MainView);
++		MainView.HSplitTop(4.0f, nullptr, &MainView);
++		Row.VSplitMid(&Label, &Reader, 10.0f);
++		Ui()->DoLabel(&Label, Action.m_pLabel, 13.0f, TEXTALIGN_ML);
++		const CKeyBinder::CKeyReaderResult Result = GameClient()->m_KeyBinder.DoKeyReader(&Action.m_Reader, &Action.m_Clear, &Reader, Current, false);
++		if(!Result.m_Aborted && Result.m_Bind != Current)
++		{
++			if(Current != EMPTY_BIND_SLOT)
++				GameClient()->m_Binds.Bind(Current.m_Key, "", false, Current.m_ModifierMask);
++			if(Result.m_Bind.m_Key != KEY_UNKNOWN)
++				GameClient()->m_Binds.Bind(Result.m_Bind.m_Key, Action.m_pCommand, false, Result.m_Bind.m_ModifierMask);
++		}
++	}
++
++	MainView.HSplitTop(10.0f, nullptr, &MainView);
++	Row = NextRow(&MainView);
++	if(DoButton_CheckBox(&g_Config.m_OcAim45Always, Tr("45° aim is on", "Прицел 45° включён", "Mira 45° activada"), g_Config.m_OcAim45Always, &Row))
++		g_Config.m_OcAim45Always ^= 1;
 +}
 diff --git a/src/game/client/components/o_client.cpp b/src/game/client/components/o_client.cpp
 new file mode 100644
-index 0000000..68e10fa
+index 0000000..a6475a9
 --- /dev/null
 +++ b/src/game/client/components/o_client.cpp
-@@ -0,0 +1,76 @@
+@@ -0,0 +1,324 @@
 +#include "o_client.h"
 +
 +#include <base/math.h>
@@ -229,6 +646,166 @@ index 0000000..68e10fa
 +#include <generated/protocol.h>
 +
 +#include <game/client/gameclient.h>
++
++#include <algorithm>
++#include <cmath>
++
++static ColorRGBA ConfigColor(unsigned PackedColor, float Alpha)
++{
++	return color_cast<ColorRGBA>(ColorHSLA(PackedColor)).WithAlpha(Alpha);
++}
++
++static ColorRGBA Shade(ColorRGBA Color, float Factor)
++{
++	return ColorRGBA(
++		std::clamp(Color.r * Factor, 0.0f, 1.0f),
++		std::clamp(Color.g * Factor, 0.0f, 1.0f),
++		std::clamp(Color.b * Factor, 0.0f, 1.0f),
++		Color.a);
++}
++
++static void Triangle(IGraphics *pGraphics, vec2 A, vec2 B, vec2 C)
++{
++	// triangle drawn as a degenerate quad
++	const IGraphics::CFreeformItem Item(A.x, A.y, B.x, B.y, C.x, C.y, C.x, C.y);
++	pGraphics->QuadsDrawFreeform(&Item, 1);
++}
++
++// ring between two ellipses with separate colors for the inner and the outer edge
++static void Ring(IGraphics *pGraphics, vec2 Center, vec2 Inner, vec2 Outer, ColorRGBA InnerColor, ColorRGBA OuterColor)
++{
++	constexpr int SEGMENTS = 40;
++	for(int i = 0; i < SEGMENTS; i++)
++	{
++		const float A0 = 2.0f * pi * i / SEGMENTS;
++		const float A1 = 2.0f * pi * (i + 1) / SEGMENTS;
++		const vec2 D0 = vec2(std::cos(A0), std::sin(A0));
++		const vec2 D1 = vec2(std::cos(A1), std::sin(A1));
++		const IGraphics::CFreeformItem Item(
++			Center.x + D0.x * Inner.x, Center.y + D0.y * Inner.y,
++			Center.x + D1.x * Inner.x, Center.y + D1.y * Inner.y,
++			Center.x + D0.x * Outer.x, Center.y + D0.y * Outer.y,
++			Center.x + D1.x * Outer.x, Center.y + D1.y * Outer.y);
++		// colors of the points 0, 1, 3, 2
++		pGraphics->SetColor4(InnerColor, InnerColor, OuterColor, OuterColor);
++		pGraphics->QuadsDrawFreeform(&Item, 1);
++	}
++}
++
++bool COClient::IsOwnTee(int ClientId) const
++{
++	return ClientId == GameClient()->m_aLocalIds[0] || (Client()->DummyConnected() && ClientId == GameClient()->m_aLocalIds[1]);
++}
++
++int COClient::Relation(int ClientId) const
++{
++	if(ClientId < 0 || ClientId >= MAX_CLIENTS)
++		return RELATION_NONE;
++	if(GameClient()->m_aClients[ClientId].m_Foe)
++		return RELATION_ENEMY;
++	if(GameClient()->m_aClients[ClientId].m_Friend)
++		return RELATION_FRIEND;
++	return RELATION_NONE;
++}
++
++ColorRGBA COClient::RelationColor(int RelationType) const
++{
++	return ConfigColor(RelationType == RELATION_ENEMY ? g_Config.m_OcEnemyColor : g_Config.m_OcFriendColor, 1.0f);
++}
++
++void COClient::RenderGlow(int ClientId, vec2 Position, float Alpha)
++{
++	const int RelationType = Relation(ClientId);
++	ColorRGBA Color;
++	float Opacity;
++	if(RelationType != RELATION_NONE && g_Config.m_OcRelationGlow)
++	{
++		Color = RelationColor(RelationType);
++		Opacity = g_Config.m_OcRelationOpacity / 100.0f;
++	}
++	else if(g_Config.m_OcTeeGlow && (g_Config.m_OcGlowAll || IsOwnTee(ClientId)))
++	{
++		Color = ConfigColor(g_Config.m_OcGlowColor, 1.0f);
++		Opacity = g_Config.m_OcGlowOpacity / 100.0f;
++	}
++	else
++		return;
++
++	Opacity *= Alpha;
++	if(Opacity <= 0.0f)
++		return;
++
++	const float Pulse = 1.0f + 0.04f * std::sin(Client()->LocalTime() * 3.0f);
++	const float Size = g_Config.m_OcGlowSize * Pulse;
++	const float Rim = 27.0f;
++
++	Graphics()->TextureClear();
++	Graphics()->BlendAdditive();
++	Graphics()->QuadsBegin();
++	// soft light behind the tee, a bright outline and a fading aura
++	Ring(Graphics(), Position, vec2(0.0f, 0.0f), vec2(Rim, Rim), Color.WithAlpha(Opacity * 0.25f), Color.WithAlpha(Opacity * 0.8f));
++	Ring(Graphics(), Position, vec2(Rim, Rim), vec2(Rim + Size * 0.3f, Rim + Size * 0.3f), Color.WithAlpha(Opacity * 0.8f), Color.WithAlpha(Opacity * 0.35f));
++	Ring(Graphics(), Position, vec2(Rim + Size * 0.3f, Rim + Size * 0.3f), vec2(Rim + Size, Rim + Size), Color.WithAlpha(Opacity * 0.35f), Color.WithAlpha(0.0f));
++	Graphics()->QuadsEnd();
++	Graphics()->BlendNormal();
++	Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
++}
++
++void COClient::RenderHalo(int ClientId, vec2 Position, float Alpha)
++{
++	if(!g_Config.m_OcTeeHalo || !(g_Config.m_OcHaloAll || IsOwnTee(ClientId)))
++		return;
++	const float Opacity = g_Config.m_OcHaloOpacity / 100.0f * Alpha;
++	if(Opacity <= 0.0f)
++		return;
++
++	const ColorRGBA Color = ConfigColor(g_Config.m_OcHaloColor, Opacity);
++	const float Time = Client()->LocalTime();
++	const vec2 Center = Position + vec2(0.0f, -42.0f + std::sin(Time * 2.5f) * 2.0f);
++	const vec2 Radius = vec2(19.0f, 6.5f);
++	const vec2 Tube = vec2(3.5f, 2.5f);
++
++	Graphics()->TextureClear();
++
++	// light around the halo
++	Graphics()->BlendAdditive();
++	Graphics()->QuadsBegin();
++	Ring(Graphics(), Center, Radius, Radius + Tube * 3.0f, Color.WithAlpha(Opacity * 0.45f), Color.WithAlpha(0.0f));
++	Ring(Graphics(), Center, Radius - Tube * 2.0f, Radius, Color.WithAlpha(0.0f), Color.WithAlpha(Opacity * 0.45f));
++	Graphics()->QuadsEnd();
++	Graphics()->BlendNormal();
++
++	// the torus: every segment is lit depending on its side, which makes it look 3D
++	Graphics()->QuadsBegin();
++	constexpr int SEGMENTS = 40;
++	for(int i = 0; i < SEGMENTS; i++)
++	{
++		const float A0 = 2.0f * pi * i / SEGMENTS;
++		const float A1 = 2.0f * pi * (i + 1) / SEGMENTS;
++		const vec2 D0 = vec2(std::cos(A0), std::sin(A0));
++		const vec2 D1 = vec2(std::cos(A1), std::sin(A1));
++		// the front (lower) half is brighter, a highlight runs around the ring
++		const float Light = 0.85f + 0.35f * D0.y + 0.6f * std::pow(std::max(0.0f, std::cos(A0 - Time * 2.0f)), 12.0f);
++
++		auto &&Band = [&](float From, float To, float FromLight, float ToLight) {
++			const vec2 R0 = Radius + Tube * From;
++			const vec2 R1 = Radius + Tube * To;
++			const IGraphics::CFreeformItem Item(
++				Center.x + D0.x * R0.x, Center.y + D0.y * R0.y,
++				Center.x + D1.x * R0.x, Center.y + D1.y * R0.y,
++				Center.x + D0.x * R1.x, Center.y + D0.y * R1.y,
++				Center.x + D1.x * R1.x, Center.y + D1.y * R1.y);
++			const ColorRGBA C0 = Shade(Color, Light * FromLight);
++			const ColorRGBA C1 = Shade(Color, Light * ToLight);
++			Graphics()->SetColor4(C0, C0, C1, C1);
++			Graphics()->QuadsDrawFreeform(&Item, 1);
++		};
++		Band(-1.0f, 0.0f, 0.6f, 1.35f);
++		Band(0.0f, 1.0f, 1.35f, 0.55f);
++	}
++	Graphics()->QuadsEnd();
++	Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
++}
 +
 +void COClient::OnRender()
 +{
@@ -248,14 +825,13 @@ index 0000000..68e10fa
 +
 +	const float Zoom = GameClient()->m_Camera.m_Zoom;
 +	const float MaxDistance = g_Config.m_OcTeeArrowsRange * 32.0f;
-+	const float Radius = 90.0f * Zoom;
-+	const float Size = 18.0f * Zoom;
++	const float Radius = g_Config.m_OcArrowsRadius * Zoom;
++	const float Size = g_Config.m_OcArrowsSize * Zoom;
 +	const float TeeRadius = 14.0f;
 +	const vec2 LocalPos = GameClient()->m_aClients[LocalId].m_RenderPos;
 +
 +	Graphics()->TextureClear();
 +	Graphics()->QuadsBegin();
-+	Graphics()->SetColor(color_cast<ColorRGBA>(ColorHSLA(g_Config.m_OcTeeArrowsColor)).WithAlpha(0.85f));
 +
 +	for(int i = 0; i < MAX_CLIENTS; i++)
 +	{
@@ -281,115 +857,238 @@ index 0000000..68e10fa
 +
 +		const vec2 Dir = Diff / Distance;
 +		const vec2 Side = vec2(-Dir.y, Dir.x);
-+		const vec2 Base = LocalPos + Dir * Radius;
-+		const vec2 Tip = Base + Dir * Size;
-+		const vec2 Left = Base + Side * Size * 0.6f;
-+		const vec2 Right = Base - Side * Size * 0.6f;
++		const vec2 Origin = LocalPos + Dir * Radius;
++		// closer tees get brighter arrows
++		const float Opacity = g_Config.m_OcArrowsOpacity / 100.0f * (1.0f - 0.45f * Distance / MaxDistance);
++		const ColorRGBA Color = ConfigColor(g_Config.m_OcTeeArrowsColor, Opacity);
 +
-+		// triangle drawn as a degenerate quad
-+		const IGraphics::CFreeformItem Arrow(Left.x, Left.y, Tip.x, Tip.y, Right.x, Right.y, Right.x, Right.y);
-+		Graphics()->QuadsDrawFreeform(&Arrow, 1);
++		// notched arrow head: tip, two swept back wings and a notch between them
++		auto &&Arrow = [&](float Scale, ColorRGBA LeftColor, ColorRGBA RightColor) {
++			const vec2 Middle = Origin + Dir * Size * 0.5f;
++			const vec2 Tip = Middle + Dir * Size * 0.75f * Scale;
++			const vec2 Notch = Middle - Dir * Size * 0.2f * Scale;
++			const vec2 Back = Middle - Dir * Size * 0.55f * Scale;
++			const vec2 Left = Back + Side * Size * 0.6f * Scale;
++			const vec2 Right = Back - Side * Size * 0.6f * Scale;
++			Graphics()->SetColor(LeftColor);
++			Triangle(Graphics(), Tip, Left, Notch);
++			Graphics()->SetColor(RightColor);
++			Triangle(Graphics(), Tip, Notch, Right);
++		};
++
++		// glow, dark outline, then the two-tone body
++		Arrow(1.55f, Color.WithAlpha(Opacity * 0.18f), Color.WithAlpha(Opacity * 0.18f));
++		Arrow(1.2f, ColorRGBA(0.0f, 0.0f, 0.0f, Opacity * 0.55f), ColorRGBA(0.0f, 0.0f, 0.0f, Opacity * 0.55f));
++		Arrow(1.0f, Shade(Color, 1.25f), Shade(Color, 0.7f));
 +	}
 +
 +	Graphics()->QuadsEnd();
 +	Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
 +	Graphics()->MapScreen(OldScreen);
 +}
++
++void COClientTrails::OnReset()
++{
++	for(auto &Points : m_aPoints)
++		Points.clear();
++}
++
++void COClientTrails::OnRender()
++{
++	if(!g_Config.m_OcTrail || (Client()->State() != IClient::STATE_ONLINE && Client()->State() != IClient::STATE_DEMOPLAYBACK))
++	{
++		OnReset();
++		return;
++	}
++
++	const float Now = Client()->LocalTime();
++	const float Lifetime = g_Config.m_OcTrailLength / 1000.0f;
++	const int LocalId = GameClient()->m_Snap.m_LocalClientId;
++
++	Graphics()->TextureClear();
++	Graphics()->QuadsBegin();
++	for(int i = 0; i < MAX_CLIENTS; i++)
++	{
++		std::deque<CPoint> &Points = m_aPoints[i];
++		const bool Wanted = GameClient()->m_Snap.m_aCharacters[i].m_Active && (i == LocalId || g_Config.m_OcTrailAll) &&
++				    (g_Config.m_ClShowOthers || i == LocalId || !GameClient()->IsOtherTeam(i));
++		if(!Wanted)
++		{
++			Points.clear();
++			continue;
++		}
++
++		const vec2 Pos = GameClient()->m_aClients[i].m_RenderPos;
++		// teleports and demo seeking break the trail
++		if(!Points.empty() && (distance(Points.back().m_Pos, Pos) > 300.0f || Points.back().m_Time > Now))
++			Points.clear();
++		if(Points.empty() || distance(Points.back().m_Pos, Pos) > 2.0f)
++			Points.push_back({Pos, Now});
++		while(!Points.empty() && Now - Points.front().m_Time > Lifetime)
++			Points.pop_front();
++		if(Points.size() < 2)
++			continue;
++
++		auto &&PointColor = [&](const CPoint &Point) {
++			const float Fade = std::clamp(1.0f - (Now - Point.m_Time) / Lifetime, 0.0f, 1.0f);
++			const float Alpha = g_Config.m_OcTrailOpacity / 100.0f * Fade;
++			if(g_Config.m_OcTrailRainbow)
++				return color_cast<ColorRGBA>(ColorHSLA(std::fmod(Point.m_Time * 0.5f, 1.0f), 1.0f, 0.6f)).WithAlpha(Alpha);
++			return ConfigColor(g_Config.m_OcTrailColor, Alpha);
++		};
++		auto &&HalfWidth = [&](const CPoint &Point) {
++			return g_Config.m_OcTrailWidth * 0.5f * std::clamp(1.0f - (Now - Point.m_Time) / Lifetime, 0.0f, 1.0f);
++		};
++
++		for(size_t p = 1; p < Points.size(); p++)
++		{
++			const CPoint &From = Points[p - 1];
++			const CPoint &To = Points[p];
++			const vec2 Dir = normalize(To.m_Pos - From.m_Pos);
++			const vec2 Side = vec2(-Dir.y, Dir.x);
++			const vec2 A = From.m_Pos + Side * HalfWidth(From);
++			const vec2 B = From.m_Pos - Side * HalfWidth(From);
++			const vec2 C = To.m_Pos + Side * HalfWidth(To);
++			const vec2 D = To.m_Pos - Side * HalfWidth(To);
++			const IGraphics::CFreeformItem Item(A.x, A.y, B.x, B.y, C.x, C.y, D.x, D.y);
++			const ColorRGBA FromColor = PointColor(From);
++			const ColorRGBA ToColor = PointColor(To);
++			Graphics()->SetColor4(FromColor, FromColor, ToColor, ToColor);
++			Graphics()->QuadsDrawFreeform(&Item, 1);
++		}
++	}
++	Graphics()->QuadsEnd();
++	Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
++}
 diff --git a/src/game/client/components/o_client.h b/src/game/client/components/o_client.h
 new file mode 100644
-index 0000000..1a9ecba
+index 0000000..3b60341
 --- /dev/null
 +++ b/src/game/client/components/o_client.h
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,55 @@
 +#ifndef GAME_CLIENT_COMPONENTS_O_CLIENT_H
 +#define GAME_CLIENT_COMPONENTS_O_CLIENT_H
 +
++#include <base/color.h>
++#include <base/vmath.h>
++
++#include <engine/shared/protocol.h>
++
 +#include <game/client/component.h>
 +
-+// O-Client: arrows around the own tee pointing to tees outside of the screen
++#include <deque>
++
++// O-Client: off-screen arrows, player glow, halo and friend/enemy relations
 +class COClient : public CComponent
 +{
 +public:
++	enum
++	{
++		RELATION_NONE = 0,
++		RELATION_FRIEND,
++		RELATION_ENEMY,
++	};
++
 +	int Sizeof() const override { return sizeof(*this); }
 +	void OnRender() override;
++
++	int Relation(int ClientId) const;
++	ColorRGBA RelationColor(int Relation) const;
++
++	// drawn by CPlayers around every tee
++	void RenderGlow(int ClientId, vec2 Position, float Alpha);
++	void RenderHalo(int ClientId, vec2 Position, float Alpha);
++
++private:
++	bool IsOwnTee(int ClientId) const;
++};
++
++// O-Client: trails, rendered below the tees
++class COClientTrails : public CComponent
++{
++public:
++	int Sizeof() const override { return sizeof(*this); }
++	void OnReset() override;
++	void OnRender() override;
++
++private:
++	struct CPoint
++	{
++		vec2 m_Pos;
++		float m_Time;
++	};
++	std::deque<CPoint> m_aPoints[MAX_CLIENTS];
 +};
 +
 +#endif
 diff --git a/src/game/client/components/players.cpp b/src/game/client/components/players.cpp
-index 1111111..2222222 100644
+index da966c6..e7637e3 100644
 --- a/src/game/client/components/players.cpp
 +++ b/src/game/client/components/players.cpp
-@@ -10,4 +10,5 @@
- #include <engine/client/enums.h>
- #include <engine/demo.h>
-+#include <engine/friends.h>
- #include <engine/graphics.h>
- #include <engine/shared/config.h>
-@@ -864,4 +864,58 @@
+@@ -111,7 +111,8 @@ float CPlayers::GetPlayerTargetAngle(
+ 		!GameClient()->m_Snap.m_SpecInfo.m_Active && Client()->State() != IClient::STATE_DEMOPLAYBACK)
+ 	{
+ 		// calculate what would be sent to the server from our current input
+-		vec2 Direction = normalize(vec2((int)GameClient()->m_Controls.m_aMousePos[g_Config.m_ClDummy].x, (int)GameClient()->m_Controls.m_aMousePos[g_Config.m_ClDummy].y));
++		const vec2 AimPos = GameClient()->m_Controls.OcAimPos();
++		vec2 Direction = normalize(vec2((int)AimPos.x, (int)AimPos.y));
+ 
+ 		// fix direction if mouse is exactly in the center
+ 		if(Direction == vec2(0.0f, 0.0f))
+@@ -863,8 +864,14 @@ void CPlayers::RenderPlayer(
  		RenderTools()->RenderTee(&State, &RenderInfo, Player.m_Emote, Direction, ShadowPosition, g_Config.m_ClUnpredictedShadowAlpha / 100.f); // render ghost
  	}
  
-+	// O-Client player glow and halo. The native DDNet Friends/Foes lists remain editable.
-+	if(ClientId >= 0 && g_Config.m_OcTeeGlow && g_Config.m_OcGlowOpacity > 0)
-+	{
-+		const char *pName = GameClient()->m_aClients[ClientId].m_aName;
-+		const char *pClan = GameClient()->m_aClients[ClientId].m_aClan;
-+		const bool IsFriend = GameClient()->Friends()->GetFriendState(pName, pClan) != IFriends::FRIEND_NO;
-+		const bool IsEnemy = GameClient()->Foes()->GetFriendState(pName, pClan) != IFriends::FRIEND_NO;
-+		if((!IsFriend || g_Config.m_OcGlowFriends) && (!IsEnemy || g_Config.m_OcGlowEnemies))
-+		{
-+			unsigned PackedColor = g_Config.m_OcGlowColor;
-+			if(IsFriend && g_Config.m_OcGlowFriends)
-+				PackedColor = g_Config.m_OcFriendColor;
-+			else if(IsEnemy && g_Config.m_OcGlowEnemies)
-+				PackedColor = g_Config.m_OcEnemyColor;
-+			const ColorRGBA GlowColor = color_cast<ColorRGBA>(ColorHSLA(PackedColor));
-+			const float Opacity = g_Config.m_OcGlowOpacity / 100.0f;
-+			Graphics()->TextureClear();
-+			Graphics()->QuadsBegin();
-+			for(int Layer = 3; Layer >= 1; --Layer)
-+			{
-+				const float Radius = 18.0f + Layer * 5.0f;
-+				const float LayerAlpha = Opacity * (0.055f + (3 - Layer) * 0.045f);
-+				Graphics()->SetColor(GlowColor.WithAlpha(LayerAlpha));
-+				for(int Segment = 0; Segment < 24; ++Segment)
-+				{
-+					const float A0 = 2.0f * pi * Segment / 24.0f;
-+					const float A1 = 2.0f * pi * (Segment + 1) / 24.0f;
-+					const vec2 P0 = Position + vec2(std::cos(A0), std::sin(A0)) * Radius;
-+					const vec2 P1 = Position + vec2(std::cos(A1), std::sin(A1)) * Radius;
-+					const IGraphics::CFreeformItem Wedge(Position.x, Position.y, P0.x, P0.y, P1.x, P1.y, P1.x, P1.y);
-+					Graphics()->QuadsDrawFreeform(&Wedge, 1);
-+				}
-+			}
-+			Graphics()->QuadsEnd();
-+			if(g_Config.m_OcTeeHalo)
-+			{
-+				IGraphics::CLineItem aHalo[32];
-+				for(int Segment = 0; Segment < 32; ++Segment)
-+				{
-+					const float A0 = 2.0f * pi * Segment / 32.0f;
-+					const float A1 = 2.0f * pi * (Segment + 1) / 32.0f;
-+					const vec2 P0 = Position + vec2(std::cos(A0) * 22.0f, -42.0f + std::sin(A0) * 5.0f);
-+					const vec2 P1 = Position + vec2(std::cos(A1) * 22.0f, -42.0f + std::sin(A1) * 5.0f);
-+					aHalo[Segment] = IGraphics::CLineItem(P0, P1);
-+				}
-+				Graphics()->LinesBegin();
-+				Graphics()->SetColor(GlowColor.WithAlpha(Opacity));
-+				Graphics()->LinesDraw(aHalo, std::size(aHalo));
-+				Graphics()->LinesEnd();
-+			}
-+			Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
-+		}
-+	}
++	if(ClientId >= 0)
++		GameClient()->m_OClient.RenderGlow(ClientId, Position, Alpha);
 +
  	RenderTools()->RenderTee(&State, &RenderInfo, Player.m_Emote, Direction, Position, Alpha);
-
+ 
++	if(ClientId >= 0)
++		GameClient()->m_OClient.RenderHalo(ClientId, Position, Alpha);
++
+ 	float TeeAnimScale, TeeBaseSize;
+ 	CRenderTools::GetRenderTeeAnimScaleAndBaseSize(&RenderInfo, TeeAnimScale, TeeBaseSize);
+ 	vec2 BodyPos = Position + vec2(State.GetBody()->m_X, State.GetBody()->m_Y) * TeeAnimScale;
+diff --git a/src/game/client/components/scoreboard.cpp b/src/game/client/components/scoreboard.cpp
+index 0e36e71..78da81d 100644
+--- a/src/game/client/components/scoreboard.cpp
++++ b/src/game/client/components/scoreboard.cpp
+@@ -717,6 +717,13 @@ void CScoreboard::RenderScoreboard(CUIRect Scoreboard, int Team, int CountStart,
+ 				Row.Draw(ColorRGBA(1.0f, 1.0f, 1.0f, 0.25f), IGraphics::CORNER_ALL, RoundRadius);
+ 			}
+ 
++			// O-Client: friend and enemy highlight
++			const int OcRelation = g_Config.m_OcTabHighlight ? GameClient()->m_OClient.Relation(pInfo->m_ClientId) : COClient::RELATION_NONE;
++			if(OcRelation != COClient::RELATION_NONE)
++			{
++				Row.Draw(GameClient()->m_OClient.RelationColor(OcRelation).WithAlpha(g_Config.m_OcTabOpacity / 100.0f), IGraphics::CORNER_ALL, RoundRadius);
++			}
++
+ 			const CGameClient::CClientData &ClientData = GameClient()->m_aClients[pInfo->m_ClientId];
+ 			CPlayerElement &Player = m_aPlayers[pInfo->m_ClientId];
+ 
+@@ -855,6 +862,10 @@ void CScoreboard::RenderScoreboard(CUIRect Scoreboard, int Team, int CountStart,
+ 				{
+ 					NameColor = color_cast<ColorRGBA>(ColorHSLA(g_Config.m_ClAuthedPlayerColor));
+ 				}
++				if(OcRelation != COClient::RELATION_NONE)
++				{
++					NameColor = GameClient()->m_OClient.RelationColor(OcRelation).WithAlpha(TextColor.a);
++				}
+ 				Player.m_Name.Render(TextRender(), vec2(NameOffset, TextY), NameColor);
+ 
+ 				// ready / watching
 diff --git a/src/game/client/gameclient.cpp b/src/game/client/gameclient.cpp
-index 368e25d..8e5c69a 100644
+index 368e25d..6c795ec 100644
 --- a/src/game/client/gameclient.cpp
 +++ b/src/game/client/gameclient.cpp
-@@ -146,6 +146,7 @@ void CGameClient::OnConsoleInit()
+@@ -142,10 +142,12 @@ void CGameClient::OnConsoleInit()
+ 					      &m_Particles.m_RenderTrailExtra,
+ 					      &m_Items,
+ 					      &m_Ghost,
++					      &m_OClientTrails,
+ 					      &m_Players,
  					      &m_MapLayersForeground,
  					      &m_Particles.m_RenderExplosions,
  					      &m_NamePlates,
@@ -397,15 +1096,62 @@ index 368e25d..8e5c69a 100644
  					      &m_Particles.m_RenderExtra,
  					      &m_Particles.m_RenderGeneral,
  					      &m_FreezeBars,
-@@ -707,6 +708,7 @@ void CGameClient::OnReset()
+@@ -535,6 +537,24 @@ int CGameClient::OnSnapInput(int *pData, bool Dummy, bool Force)
+ 		return 0;
+ 	}
+ 
++	// O-Client: move the dummy while the bound key is held
++	int OcDirection = 0;
++	if(!m_Menus.IsActive() && !m_Chat.IsActive())
++		OcDirection = (m_Controls.m_OcDummyRight ? 1 : 0) - (m_Controls.m_OcDummyLeft ? 1 : 0);
++	if(OcDirection != 0)
++		m_OcDummyReleaseSends = 10;
++	const bool OcSend = OcDirection != 0 || m_OcDummyReleaseSends > 0;
++	if(OcSend)
++	{
++		// send the stop several times, a single input packet can get lost
++		if(OcDirection == 0)
++			m_OcDummyReleaseSends--;
++		m_DummyInput.m_Direction = OcDirection;
++		m_HammerInput.m_Direction = OcDirection;
++		m_DummyInput.m_PlayerFlags |= PLAYERFLAG_PLAYING;
++		m_HammerInput.m_PlayerFlags |= PLAYERFLAG_PLAYING;
++	}
++
+ 	if(!g_Config.m_ClDummyHammer)
+ 	{
+ 		if(m_DummyFire != 0)
+@@ -543,7 +563,7 @@ int CGameClient::OnSnapInput(int *pData, bool Dummy, bool Force)
+ 			m_DummyFire = 0;
+ 		}
+ 
+-		if(!Force && (!m_DummyInput.m_Direction && !m_DummyInput.m_Jump && !m_DummyInput.m_Hook))
++		if(!Force && !OcSend && (!m_DummyInput.m_Direction && !m_DummyInput.m_Jump && !m_DummyInput.m_Hook))
+ 		{
+ 			return 0;
+ 		}
+@@ -556,7 +576,10 @@ int CGameClient::OnSnapInput(int *pData, bool Dummy, bool Force)
+ 		if(m_DummyFire % 25 != 0)
+ 		{
+ 			m_DummyFire++;
+-			return 0;
++			if(!OcSend)
++				return 0;
++			mem_copy(pData, &m_HammerInput, sizeof(m_HammerInput));
++			return sizeof(m_HammerInput);
+ 		}
+ 		m_DummyFire++;
+ 
+@@ -707,6 +730,8 @@ void CGameClient::OnReset()
  	m_LastShowDistanceZoom = 0.0f;
  	m_LastZoom = 0.0f;
  	m_LastScreenAspect = 0.0f;
 +	m_LastOcArrowRange = 0;
++	m_OcDummyReleaseSends = 0;
  	m_LastDeadzone = 0.0f;
  	m_LastFollowFactor = 0.0f;
  	m_LastDummyConnected = false;
-@@ -2333,13 +2335,21 @@ void CGameClient::OnNewSnapshot(bool DummySwapped)
+@@ -2333,13 +2358,21 @@ void CGameClient::OnNewSnapshot(bool DummySwapped)
  		FollowFactor = m_LastFollowFactor;
  	}
  
@@ -428,7 +1174,7 @@ index 368e25d..8e5c69a 100644
  			Msg.m_X = x;
  			Msg.m_Y = y;
  			CMsgPacker Packer(&Msg);
-@@ -2358,11 +2368,11 @@ void CGameClient::OnNewSnapshot(bool DummySwapped)
+@@ -2358,11 +2391,11 @@ void CGameClient::OnNewSnapshot(bool DummySwapped)
  	}
  
  	// send show distance
@@ -442,7 +1188,7 @@ index 368e25d..8e5c69a 100644
  		Msg.m_X = x;
  		Msg.m_Y = y;
  		Client()->ChecksumData()->m_Zoom = ShowDistanceZoom;
-@@ -2390,6 +2400,7 @@ void CGameClient::OnNewSnapshot(bool DummySwapped)
+@@ -2390,6 +2423,7 @@ void CGameClient::OnNewSnapshot(bool DummySwapped)
  	}
  
  	m_LastShowDistanceZoom = ShowDistanceZoom;
@@ -451,7 +1197,7 @@ index 368e25d..8e5c69a 100644
  	m_LastScreenAspect = Graphics()->ScreenAspect();
  	m_LastDeadzone = Deadzone;
 diff --git a/src/game/client/gameclient.h b/src/game/client/gameclient.h
-index 257bf13..0a2e1c3 100644
+index 257bf13..9032759 100644
 --- a/src/game/client/gameclient.h
 +++ b/src/game/client/gameclient.h
 @@ -58,6 +58,7 @@
@@ -462,19 +1208,22 @@ index 257bf13..0a2e1c3 100644
  #include "components/particles.h"
  #include "components/players.h"
  #include "components/race_demo.h"
-@@ -183,6 +184,7 @@ public:
+@@ -183,6 +184,8 @@ public:
  
  	CPlayers m_Players;
  	CNamePlates m_NamePlates;
 +	COClient m_OClient;
++	COClientTrails m_OClientTrails;
  	CFreezeBars m_FreezeBars;
  	CItems m_Items;
  	CMapImages m_MapImages;
-@@ -964,6 +966,7 @@ private:
+@@ -964,6 +967,9 @@ private:
  	CTuningParams *TuningList() { return m_aTuningList; }
  
  	float m_LastShowDistanceZoom;
 +	int m_LastOcArrowRange = 0;
++	// O-Client: inputs still to be sent after a dummy movement key was released
++	int m_OcDummyReleaseSends = 0;
  	float m_LastZoom;
  	float m_LastScreenAspect;
  	float m_LastDeadzone;
