@@ -66,6 +66,15 @@ index a714bf6..f87e07e 100644
 +MACRO_CONFIG_INT(OcTeeArrows, oc_tee_arrows, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: show arrows pointing to off-screen tees")
 +MACRO_CONFIG_INT(OcTeeArrowsRange, oc_tee_arrows_range, 60, 10, 300, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: max distance to tees marked by arrows, in tiles")
 +MACRO_CONFIG_COL(OcTeeArrowsColor, oc_tee_arrows_color, 65408, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: tee arrow color")
++MACRO_CONFIG_INT(OcTeeGlow, oc_tee_glow, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: highlight tees")
++MACRO_CONFIG_INT(OcTeeHalo, oc_tee_halo, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: render halo above tees")
++MACRO_CONFIG_INT(OcGlowFriends, oc_glow_friends, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: highlight friends")
++MACRO_CONFIG_INT(OcGlowEnemies, oc_glow_enemies, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: highlight enemies")
++MACRO_CONFIG_INT(OcGlowOpacity, oc_glow_opacity, 70, 0, 100, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: highlight opacity")
++MACRO_CONFIG_COL(OcGlowColor, oc_glow_color, 65408, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: default highlight color")
++MACRO_CONFIG_COL(OcFriendColor, oc_friend_color, 5635925, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: friend highlight color")
++MACRO_CONFIG_COL(OcEnemyColor, oc_enemy_color, 65408, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: enemy highlight color")
++MACRO_CONFIG_INT(OcLanguage, oc_language, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client language: 0 English, 1 Russian, 2 Spanish")
 +
  // client
  MACRO_CONFIG_INT(ClPredict, cl_predict, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Predict client movements")
@@ -127,10 +136,10 @@ index 1efc771..d2da101 100644
  		dbg_assert_failed("ui_settings_page invalid");
 diff --git a/src/game/client/components/menus_settings_o_client.cpp b/src/game/client/components/menus_settings_o_client.cpp
 new file mode 100644
-index 0000000..9420343
+index 0000000..0000000
 --- /dev/null
 +++ b/src/game/client/components/menus_settings_o_client.cpp
-@@ -0,0 +1,30 @@
+@@ -0,0 +1,86 @@
 +#include "menus.h"
 +
 +#include <engine/shared/config.h>
@@ -139,27 +148,70 @@ index 0000000..9420343
 +#include <game/client/ui.h>
 +#include <game/localization.h>
 +
++namespace
++{
++const char *OClientText(int Language, const char *pEnglish, const char *pRussian, const char *pSpanish)
++{
++	return Language == 1 ? pRussian : Language == 2 ? pSpanish : pEnglish;
++}
++}
++
 +void CMenus::RenderSettingsOClient(CUIRect MainView)
 +{
 +	CUIRect Label, Button;
++	const int Language = g_Config.m_OcLanguage;
++	static CButtonContainer s_Language;
++	MainView.HSplitTop(22.0f, &Button, &MainView);
++	Button.VSplitLeft(100.0f, &Label, &Button);
++	Ui()->DoLabel(&Label, "Language", 14.0f, TEXTALIGN_ML);
++	const char *apLanguages[] = {"English", "Русский", "Español"};
++	if(DoButton_Menu(&s_Language, apLanguages[Language], 0, &Button))
++		g_Config.m_OcLanguage = (Language + 1) % 3;
++
++	MainView.HSplitTop(8.0f, nullptr, &MainView);
 +	MainView.HSplitTop(30.0f, &Label, &MainView);
 +	Ui()->DoLabel(&Label, "O-Client", 20.0f, TEXTALIGN_ML);
-+	MainView.HSplitTop(10.0f, nullptr, &MainView);
 +
-+	MainView.HSplitTop(20.0f, &Button, &MainView);
-+	if(DoButton_CheckBox(&g_Config.m_OcTeeArrows, "Стрелки на Tee за экраном", g_Config.m_OcTeeArrows, &Button))
++	MainView.HSplitTop(22.0f, &Button, &MainView);
++	if(DoButton_CheckBox(&g_Config.m_OcTeeArrows, OClientText(Language, "Off-screen Tee arrows", "Стрелки на Tee за экраном", "Flechas para Tee fuera de pantalla"), g_Config.m_OcTeeArrows, &Button))
 +		g_Config.m_OcTeeArrows ^= 1;
 +
-+	MainView.HSplitTop(10.0f, nullptr, &MainView);
-+	MainView.HSplitTop(20.0f, &Button, &MainView);
-+	Ui()->DoScrollbarOption(&g_Config.m_OcTeeArrowsRange, &g_Config.m_OcTeeArrowsRange, &Button, "Расстояние (блоки)", 10, 300);
++	MainView.HSplitTop(22.0f, &Button, &MainView);
++	Ui()->DoScrollbarOption(&g_Config.m_OcTeeArrowsRange, &g_Config.m_OcTeeArrowsRange, &Button, OClientText(Language, "Arrow range (tiles)", "Дальность стрелок (блоки)", "Alcance de flechas (bloques)"), 10, 300);
 +
-+	MainView.HSplitTop(10.0f, nullptr, &MainView);
-+	static CButtonContainer s_ColorReset;
-+	DoLine_ColorPicker(&s_ColorReset, 25.0f, 13.0f, 5.0f, &MainView, "Цвет стрелки", &g_Config.m_OcTeeArrowsColor, ColorRGBA(1.0f, 0.0f, 0.0f, 1.0f), false);
++	MainView.HSplitTop(8.0f, nullptr, &MainView);
++	static CButtonContainer s_ArrowColor;
++	DoLine_ColorPicker(&s_ArrowColor, 25.0f, 13.0f, 5.0f, &MainView, OClientText(Language, "Arrow color", "Цвет стрелки", "Color de flecha"), &g_Config.m_OcTeeArrowsColor, ColorRGBA(1.0f, 0.0f, 0.0f, 1.0f), false);
++
++	MainView.HSplitTop(8.0f, nullptr, &MainView);
++	MainView.HSplitTop(22.0f, &Button, &MainView);
++	if(DoButton_CheckBox(&g_Config.m_OcTeeGlow, OClientText(Language, "Player glow", "Подсветка игроков", "Brillo de jugadores"), g_Config.m_OcTeeGlow, &Button))
++		g_Config.m_OcTeeGlow ^= 1;
++
++	MainView.HSplitTop(22.0f, &Button, &MainView);
++	if(DoButton_CheckBox(&g_Config.m_OcTeeHalo, OClientText(Language, "3D halo above Tee", "3D-нимб над Tee", "Halo 3D sobre Tee"), g_Config.m_OcTeeHalo, &Button))
++		g_Config.m_OcTeeHalo ^= 1;
++
++	MainView.HSplitTop(22.0f, &Button, &MainView);
++	if(DoButton_CheckBox(&g_Config.m_OcGlowFriends, OClientText(Language, "Highlight friends", "Подсвечивать друзей", "Resaltar amigos"), g_Config.m_OcGlowFriends, &Button))
++		g_Config.m_OcGlowFriends ^= 1;
++
++	MainView.HSplitTop(22.0f, &Button, &MainView);
++	if(DoButton_CheckBox(&g_Config.m_OcGlowEnemies, OClientText(Language, "Highlight enemies", "Подсвечивать врагов", "Resaltar enemigos"), g_Config.m_OcGlowEnemies, &Button))
++		g_Config.m_OcGlowEnemies ^= 1;
++
++	MainView.HSplitTop(22.0f, &Button, &MainView);
++	Ui()->DoScrollbarOption(&g_Config.m_OcGlowOpacity, &g_Config.m_OcGlowOpacity, &Button, OClientText(Language, "Glow opacity", "Прозрачность подсветки", "Opacidad del brillo"), 0, 100);
++
++	static CButtonContainer s_GlowColor;
++	DoLine_ColorPicker(&s_GlowColor, 25.0f, 13.0f, 5.0f, &MainView, OClientText(Language, "Default glow color", "Цвет обычной подсветки", "Color de brillo normal"), &g_Config.m_OcGlowColor, ColorRGBA(1.0f, 0.0f, 0.0f, 1.0f), false);
++	static CButtonContainer s_FriendColor;
++	DoLine_ColorPicker(&s_FriendColor, 25.0f, 13.0f, 5.0f, &MainView, OClientText(Language, "Friend color", "Цвет друзей", "Color de amigos"), &g_Config.m_OcFriendColor, ColorRGBA(0.2f, 0.8f, 0.4f, 1.0f), false);
++	static CButtonContainer s_EnemyColor;
++	DoLine_ColorPicker(&s_EnemyColor, 25.0f, 13.0f, 5.0f, &MainView, OClientText(Language, "Enemy color", "Цвет врагов", "Color de enemigos"), &g_Config.m_OcEnemyColor, ColorRGBA(1.0f, 0.2f, 0.2f, 1.0f), false);
 +
 +	MainView.HSplitTop(20.0f, &Label, &MainView);
-+	Ui()->DoLabel(&Label, "Option Client — неофициальная модификация DDNet", 12.0f, TEXTALIGN_ML);
++	Ui()->DoLabel(&Label, OClientText(Language, "Uses DDNet's editable Friends and Foes lists.", "Используются редактируемые списки друзей и врагов DDNet.", "Usa las listas editables de amigos y enemigos de DDNet."), 11.0f, TEXTALIGN_ML);
 +}
 diff --git a/src/game/client/components/o_client.cpp b/src/game/client/components/o_client.cpp
 new file mode 100644
@@ -263,6 +315,72 @@ index 0000000..1a9ecba
 +};
 +
 +#endif
+diff --git a/src/game/client/components/players.cpp b/src/game/client/components/players.cpp
+index 0000000..0000000 100644
+--- a/src/game/client/components/players.cpp
++++ b/src/game/client/components/players.cpp
+@@ -1,3 +1,4 @@
++#include <engine/friends.h>
+ #include "players.h"
+@@ -866,7 +867,58 @@ void CPlayers::RenderPlayer(
+ 		RenderTools()->RenderTee(&State, &RenderInfo, Player.m_Emote, Direction, ShadowPosition, g_Config.m_ClUnpredictedShadowAlpha / 100.f); // render ghost
+ 	}
+ 
++	// O-Client player glow and halo. The native DDNet Friends/Foes lists remain editable.
++	if(ClientId >= 0 && g_Config.m_OcTeeGlow && g_Config.m_OcGlowOpacity > 0)
++	{
++		const char *pName = GameClient()->m_aClients[ClientId].m_aName;
++		const char *pClan = GameClient()->m_aClients[ClientId].m_aClan;
++		const bool IsFriend = GameClient()->Friends()->GetFriendState(pName, pClan) != IFriends::FRIEND_NO;
++		const bool IsEnemy = GameClient()->Foes()->GetFriendState(pName, pClan) != IFriends::FRIEND_NO;
++		if((!IsFriend || g_Config.m_OcGlowFriends) && (!IsEnemy || g_Config.m_OcGlowEnemies))
++		{
++			unsigned PackedColor = g_Config.m_OcGlowColor;
++			if(IsFriend && g_Config.m_OcGlowFriends)
++				PackedColor = g_Config.m_OcFriendColor;
++			else if(IsEnemy && g_Config.m_OcGlowEnemies)
++				PackedColor = g_Config.m_OcEnemyColor;
++			const ColorRGBA GlowColor = color_cast<ColorRGBA>(ColorHSLA(PackedColor));
++			const float Opacity = g_Config.m_OcGlowOpacity / 100.0f;
++			Graphics()->TextureClear();
++			Graphics()->QuadsBegin();
++			for(int Layer = 3; Layer >= 1; --Layer)
++			{
++				const float Radius = 18.0f + Layer * 5.0f;
++				const float LayerAlpha = Opacity * (0.055f + (3 - Layer) * 0.045f);
++				Graphics()->SetColor(GlowColor.WithAlpha(LayerAlpha));
++				for(int Segment = 0; Segment < 24; ++Segment)
++				{
++					const float A0 = 2.0f * pi * Segment / 24.0f;
++					const float A1 = 2.0f * pi * (Segment + 1) / 24.0f;
++					const vec2 P0 = Position + vec2(std::cos(A0), std::sin(A0)) * Radius;
++					const vec2 P1 = Position + vec2(std::cos(A1), std::sin(A1)) * Radius;
++					const IGraphics::CFreeformItem Wedge(Position.x, Position.y, P0.x, P0.y, P1.x, P1.y, P1.x, P1.y);
++					Graphics()->QuadsDrawFreeform(&Wedge, 1);
++				}
++			}
++			Graphics()->QuadsEnd();
++			if(g_Config.m_OcTeeHalo)
++			{
++				IGraphics::CLineItem aHalo[32];
++				for(int Segment = 0; Segment < 32; ++Segment)
++				{
++					const float A0 = 2.0f * pi * Segment / 32.0f;
++					const float A1 = 2.0f * pi * (Segment + 1) / 32.0f;
++					const vec2 P0 = Position + vec2(std::cos(A0) * 22.0f, -42.0f + std::sin(A0) * 5.0f);
++					const vec2 P1 = Position + vec2(std::cos(A1) * 22.0f, -42.0f + std::sin(A1) * 5.0f);
++					aHalo[Segment] = IGraphics::CLineItem(P0, P1);
++				}
++				Graphics()->LinesBegin();
++				Graphics()->SetColor(GlowColor.WithAlpha(Opacity));
++				Graphics()->LinesDraw(aHalo, std::size(aHalo));
++				Graphics()->LinesEnd();
++			}
++			Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
++		}
++	}
++
+ 	RenderTools()->RenderTee(&State, &RenderInfo, Player.m_Emote, Direction, Position, Alpha);
 diff --git a/src/game/client/gameclient.cpp b/src/game/client/gameclient.cpp
 index 368e25d..8e5c69a 100644
 --- a/src/game/client/gameclient.cpp
