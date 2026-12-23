@@ -3,7 +3,7 @@ name: Build O-Client
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: ["**"]
 
 jobs:
   windows:
