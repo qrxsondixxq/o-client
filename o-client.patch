@@ -383,7 +383,7 @@ index 1111111..2222222 100644
 +		}
 +	}
 +
- 	RenderTools()->RenderTee(&State, &RenderInfo, Player.m_Emote, Direction, Position, Alpha)
+ 	RenderTools()->RenderTee(&State, &RenderInfo, Player.m_Emote, Direction, Position, Alpha);
 
 diff --git a/src/game/client/gameclient.cpp b/src/game/client/gameclient.cpp
 index 368e25d..8e5c69a 100644
