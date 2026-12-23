@@ -1,0 +1,358 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index c2e092c..cec7bdf 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -207,7 +207,7 @@ if(NOT "${CMAKE_CURRENT_BINARY_DIR}" STREQUAL "${CMAKE_CURRENT_SOURCE_DIR}")
+ endif()
+ 
+ set(SERVER_EXECUTABLE DDNet-Server CACHE STRING "Name of the built server executable")
+-set(CLIENT_EXECUTABLE DDNet CACHE STRING "Name of the built client executable")
++set(CLIENT_EXECUTABLE O-Client CACHE STRING "Name of the built client executable")
+ set(IOS_BUNDLE_IDENTIFIER "org.ddnet.client" CACHE STRING "iOS bundle identifier")
+ 
+ ########################################################################
+@@ -2724,6 +2724,7 @@ if(CLIENT)
+     components/menus_settings_general.cpp
+     components/menus_settings_graphics.cpp
+     components/menus_settings_language.cpp
++    components/menus_settings_o_client.cpp
+     components/menus_settings_player.cpp
+     components/menus_settings_sound.cpp
+     components/menus_settings_tee.cpp
+@@ -2736,6 +2737,8 @@ if(CLIENT)
+     components/multiview.h
+     components/nameplates.cpp
+     components/nameplates.h
++    components/o_client.cpp
++    components/o_client.h
+     components/particles.cpp
+     components/particles.h
+     components/players.cpp
+diff --git a/src/engine/client/client.cpp b/src/engine/client/client.cpp
+index b6cb3a1..9a19b1f 100644
+--- a/src/engine/client/client.cpp
++++ b/src/engine/client/client.cpp
+@@ -5195,7 +5195,7 @@ int main(int argc, const char **argv)
+ 	pEngine->Init();
+ 	pConsole->Init();
+ 	pConfigManager->Init();
+-	pNotifications->Init(GAME_NAME " Client");
++	pNotifications->Init("Option Client");
+ 
+ 	// register all console commands
+ 	pClient->RegisterCommands();
+diff --git a/src/engine/client/graphics_threaded.cpp b/src/engine/client/graphics_threaded.cpp
+index a757bbc..980c680 100644
+--- a/src/engine/client/graphics_threaded.cpp
++++ b/src/engine/client/graphics_threaded.cpp
+@@ -2127,7 +2127,7 @@ int CGraphics_Threaded::IssueInit()
+ 		Flags |= IGraphicsBackend::INITFLAG_VSYNC;
+ 	}
+ 
+-	const int Result = m_pBackend->Init("DDNet Client", &g_Config.m_GfxScreen, &g_Config.m_GfxScreenWidth, &g_Config.m_GfxScreenHeight, &g_Config.m_GfxScreenRefreshRate, &g_Config.m_GfxFsaaSamples, Flags, &m_DesktopSize.x, &m_DesktopSize.y, &m_ScreenWidth, &m_ScreenHeight, m_pStorage);
++	const int Result = m_pBackend->Init("Option Client", &g_Config.m_GfxScreen, &g_Config.m_GfxScreenWidth, &g_Config.m_GfxScreenHeight, &g_Config.m_GfxScreenRefreshRate, &g_Config.m_GfxFsaaSamples, Flags, &m_DesktopSize.x, &m_DesktopSize.y, &m_ScreenWidth, &m_ScreenHeight, m_pStorage);
+ 	m_DrawableWidth = m_ScreenWidth;
+ 	m_DrawableHeight = m_ScreenHeight;
+ 	AddBackEndWarningIfExists();
+diff --git a/src/engine/shared/config_variables.h b/src/engine/shared/config_variables.h
+index a714bf6..f87e07e 100644
+--- a/src/engine/shared/config_variables.h
++++ b/src/engine/shared/config_variables.h
+@@ -11,6 +11,11 @@
+ #define MACRO_CONFIG_STR(Name, ScriptName, Len, Def, Save, Desc)
+ #endif
+ 
++// O-Client
++MACRO_CONFIG_INT(OcTeeArrows, oc_tee_arrows, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: show arrows pointing to off-screen tees")
++MACRO_CONFIG_INT(OcTeeArrowsRange, oc_tee_arrows_range, 60, 10, 300, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: max distance to tees marked by arrows, in tiles")
++MACRO_CONFIG_COL(OcTeeArrowsColor, oc_tee_arrows_color, 65408, CFGFLAG_CLIENT | CFGFLAG_SAVE, "O-Client: tee arrow color")
++
+ // client
+ MACRO_CONFIG_INT(ClPredict, cl_predict, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Predict client movements")
+ MACRO_CONFIG_INT(ClPredictDummy, cl_predict_dummy, 1, 0, 1, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Predict dummy movements")
+@@ -227,7 +232,7 @@ MACRO_CONFIG_STR(ClDummy7SkinEyes, dummy7_skin_eyes, protocol7::MAX_SKIN_ARRAY_S
+ // MACRO_CONFIG_STR(ClCensorUrl, cl_censor_url, 100, "https://info.ddnet.org/censor.json", CFGFLAG_CLIENT | CFGFLAG_SAVE, "URL used to download words to censor (must start with https://)")
+ 
+ MACRO_CONFIG_INT(UiPage, ui_page, 6, 6, 13, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Interface page")
+-MACRO_CONFIG_INT(UiSettingsPage, ui_settings_page, 0, 0, 10, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Interface settings page")
++MACRO_CONFIG_INT(UiSettingsPage, ui_settings_page, 0, 0, 11, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Interface settings page")
+ MACRO_CONFIG_INT(UiToolboxPage, ui_toolbox_page, 0, 0, 2, CFGFLAG_CLIENT | CFGFLAG_SAVE, "Toolbox page")
+ MACRO_CONFIG_STR(UiServerAddress, ui_server_address, 1024, "localhost:8303", CFGFLAG_CLIENT | CFGFLAG_SAVE | CFGFLAG_INSENSITIVE, "Interface server address")
+ MACRO_CONFIG_INT(UiMousesens, ui_mousesens, 200, 1, 100000, CFGFLAG_SAVE | CFGFLAG_CLIENT, "Mouse sensitivity for menus/editor")
+diff --git a/src/game/client/components/menus.h b/src/game/client/components/menus.h
+index 479b8bc..c89bed4 100644
+--- a/src/game/client/components/menus.h
++++ b/src/game/client/components/menus.h
+@@ -581,6 +581,7 @@ protected:
+ 
+ 	// found in menus_settings_ddnet.cpp
+ 	void RenderSettingsDDNet(CUIRect MainView);
++	void RenderSettingsOClient(CUIRect MainView);
+ 
+ 	// found in menus_settings_general.cpp
+ 	void RenderSettingsGeneral(CUIRect MainView);
+@@ -717,6 +718,7 @@ public:
+ 		SETTINGS_DDNET,
+ 		SETTINGS_ASSETS,
+ 		SETTINGS_CREDITS,
++		SETTINGS_OCLIENT,
+ 
+ 		SETTINGS_LENGTH,
+ 	};
+diff --git a/src/game/client/components/menus_settings.cpp b/src/game/client/components/menus_settings.cpp
+index 1efc771..d2da101 100644
+--- a/src/game/client/components/menus_settings.cpp
++++ b/src/game/client/components/menus_settings.cpp
+@@ -51,7 +51,8 @@ void CMenus::RenderSettings(CUIRect MainView)
+ 		Localize("Sound"),
+ 		Localize("DDNet"),
+ 		Localize("Assets"),
+-		Localize("Credits")};
++		Localize("Credits"),
++		"O-Client"};
+ 	static CButtonContainer s_aTabButtons[SETTINGS_LENGTH];
+ 
+ 	for(int i = 0; i < SETTINGS_LENGTH; i++)
+@@ -120,6 +121,11 @@ void CMenus::RenderSettings(CUIRect MainView)
+ 		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_CREDITS);
+ 		RenderSettingsCredits(MainView);
+ 	}
++	else if(g_Config.m_UiSettingsPage == SETTINGS_OCLIENT)
++	{
++		GameClient()->m_MenuBackground.ChangePosition(CMenuBackground::POS_SETTINGS_DDNET);
++		RenderSettingsOClient(MainView);
++	}
+ 	else
+ 	{
+ 		dbg_assert_failed("ui_settings_page invalid");
+diff --git a/src/game/client/components/menus_settings_o_client.cpp b/src/game/client/components/menus_settings_o_client.cpp
+new file mode 100644
+index 0000000..9420343
+--- /dev/null
++++ b/src/game/client/components/menus_settings_o_client.cpp
+@@ -0,0 +1,30 @@
++#include "menus.h"
++
++#include <engine/shared/config.h>
++
++#include <game/client/gameclient.h>
++#include <game/client/ui.h>
++#include <game/localization.h>
++
++void CMenus::RenderSettingsOClient(CUIRect MainView)
++{
++	CUIRect Label, Button;
++	MainView.HSplitTop(30.0f, &Label, &MainView);
++	Ui()->DoLabel(&Label, "O-Client", 20.0f, TEXTALIGN_ML);
++	MainView.HSplitTop(10.0f, nullptr, &MainView);
++
++	MainView.HSplitTop(20.0f, &Button, &MainView);
++	if(DoButton_CheckBox(&g_Config.m_OcTeeArrows, "Стрелки на Tee за экраном", g_Config.m_OcTeeArrows, &Button))
++		g_Config.m_OcTeeArrows ^= 1;
++
++	MainView.HSplitTop(10.0f, nullptr, &MainView);
++	MainView.HSplitTop(20.0f, &Button, &MainView);
++	Ui()->DoScrollbarOption(&g_Config.m_OcTeeArrowsRange, &g_Config.m_OcTeeArrowsRange, &Button, "Расстояние (блоки)", 10, 300);
++
++	MainView.HSplitTop(10.0f, nullptr, &MainView);
++	static CButtonContainer s_ColorReset;
++	DoLine_ColorPicker(&s_ColorReset, 25.0f, 13.0f, 5.0f, &MainView, "Цвет стрелки", &g_Config.m_OcTeeArrowsColor, ColorRGBA(1.0f, 0.0f, 0.0f, 1.0f), false);
++
++	MainView.HSplitTop(20.0f, &Label, &MainView);
++	Ui()->DoLabel(&Label, "Option Client — неофициальная модификация DDNet", 12.0f, TEXTALIGN_ML);
++}
+diff --git a/src/game/client/components/o_client.cpp b/src/game/client/components/o_client.cpp
+new file mode 100644
+index 0000000..68e10fa
+--- /dev/null
++++ b/src/game/client/components/o_client.cpp
+@@ -0,0 +1,76 @@
++#include "o_client.h"
++
++#include <base/math.h>
++
++#include <engine/graphics.h>
++#include <engine/shared/config.h>
++
++#include <generated/protocol.h>
++
++#include <game/client/gameclient.h>
++
++void COClient::OnRender()
++{
++	if(!g_Config.m_OcTeeArrows)
++		return;
++	if(Client()->State() != IClient::STATE_ONLINE && Client()->State() != IClient::STATE_DEMOPLAYBACK)
++		return;
++
++	const int LocalId = GameClient()->m_Snap.m_LocalClientId;
++	if(LocalId < 0 || GameClient()->m_Snap.m_SpecInfo.m_Active || !GameClient()->m_Snap.m_aCharacters[LocalId].m_Active)
++		return;
++
++	const CScreenRect OldScreen = Graphics()->GetScreen();
++	const vec2 Center = GameClient()->m_Camera.m_Center;
++	const CScreenRect View = Graphics()->MapScreenToWorld(Center.x, Center.y, 100.0f, 100.0f, 100.0f, 0.0f, 0.0f, Graphics()->ScreenAspect(), GameClient()->m_Camera.m_Zoom);
++	Graphics()->MapScreen(View);
++
++	const float Zoom = GameClient()->m_Camera.m_Zoom;
++	const float MaxDistance = g_Config.m_OcTeeArrowsRange * 32.0f;
++	const float Radius = 90.0f * Zoom;
++	const float Size = 18.0f * Zoom;
++	const float TeeRadius = 14.0f;
++	const vec2 LocalPos = GameClient()->m_aClients[LocalId].m_RenderPos;
++
++	Graphics()->TextureClear();
++	Graphics()->QuadsBegin();
++	Graphics()->SetColor(color_cast<ColorRGBA>(ColorHSLA(g_Config.m_OcTeeArrowsColor)).WithAlpha(0.85f));
++
++	for(int i = 0; i < MAX_CLIENTS; i++)
++	{
++		// only tees that are alive, i.e. have a character in the snapshot
++		if(i == LocalId || !GameClient()->m_Snap.m_aCharacters[i].m_Active)
++			continue;
++		if(GameClient()->m_aClients[i].m_Team == TEAM_SPECTATORS)
++			continue;
++		if(!g_Config.m_ClShowOthers && GameClient()->IsOtherTeam(i))
++			continue;
++
++		const vec2 Pos = GameClient()->m_aClients[i].m_RenderPos;
++
++		// the tee is visible on screen, no arrow needed
++		if(Pos.x + TeeRadius >= View.m_TopLeft.x && Pos.x - TeeRadius <= View.m_BottomRight.x &&
++			Pos.y + TeeRadius >= View.m_TopLeft.y && Pos.y - TeeRadius <= View.m_BottomRight.y)
++			continue;
++
++		const vec2 Diff = Pos - LocalPos;
++		const float Distance = length(Diff);
++		if(Distance < 1.0f || Distance > MaxDistance)
++			continue;
++
++		const vec2 Dir = Diff / Distance;
++		const vec2 Side = vec2(-Dir.y, Dir.x);
++		const vec2 Base = LocalPos + Dir * Radius;
++		const vec2 Tip = Base + Dir * Size;
++		const vec2 Left = Base + Side * Size * 0.6f;
++		const vec2 Right = Base - Side * Size * 0.6f;
++
++		// triangle drawn as a degenerate quad
++		const IGraphics::CFreeformItem Arrow(Left.x, Left.y, Tip.x, Tip.y, Right.x, Right.y, Right.x, Right.y);
++		Graphics()->QuadsDrawFreeform(&Arrow, 1);
++	}
++
++	Graphics()->QuadsEnd();
++	Graphics()->SetColor(1.0f, 1.0f, 1.0f, 1.0f);
++	Graphics()->MapScreen(OldScreen);
++}
+diff --git a/src/game/client/components/o_client.h b/src/game/client/components/o_client.h
+new file mode 100644
+index 0000000..1a9ecba
+--- /dev/null
++++ b/src/game/client/components/o_client.h
+@@ -0,0 +1,14 @@
++#ifndef GAME_CLIENT_COMPONENTS_O_CLIENT_H
++#define GAME_CLIENT_COMPONENTS_O_CLIENT_H
++
++#include <game/client/component.h>
++
++// O-Client: arrows around the own tee pointing to tees outside of the screen
++class COClient : public CComponent
++{
++public:
++	int Sizeof() const override { return sizeof(*this); }
++	void OnRender() override;
++};
++
++#endif
+diff --git a/src/game/client/gameclient.cpp b/src/game/client/gameclient.cpp
+index 368e25d..8e5c69a 100644
+--- a/src/game/client/gameclient.cpp
++++ b/src/game/client/gameclient.cpp
+@@ -146,6 +146,7 @@ void CGameClient::OnConsoleInit()
+ 					      &m_MapLayersForeground,
+ 					      &m_Particles.m_RenderExplosions,
+ 					      &m_NamePlates,
++					      &m_OClient,
+ 					      &m_Particles.m_RenderExtra,
+ 					      &m_Particles.m_RenderGeneral,
+ 					      &m_FreezeBars,
+@@ -707,6 +708,7 @@ void CGameClient::OnReset()
+ 	m_LastShowDistanceZoom = 0.0f;
+ 	m_LastZoom = 0.0f;
+ 	m_LastScreenAspect = 0.0f;
++	m_LastOcArrowRange = 0;
+ 	m_LastDeadzone = 0.0f;
+ 	m_LastFollowFactor = 0.0f;
+ 	m_LastDummyConnected = false;
+@@ -2333,13 +2335,21 @@ void CGameClient::OnNewSnapshot(bool DummySwapped)
+ 		FollowFactor = m_LastFollowFactor;
+ 	}
+ 
++	// O-Client: the server only sends tees within the show distance, so widen it to the arrow range
++	const int OcArrowRange = g_Config.m_OcTeeArrows ? g_Config.m_OcTeeArrowsRange : 0;
++	auto &&CalcShowDistance = [&](float *pX, float *pY) {
++		Graphics()->CalcScreenParams(Graphics()->ScreenAspect(), ShowDistanceZoom, pX, pY);
++		*pX = std::max(*pX, OcArrowRange * 32.0f * 2.0f);
++		*pY = std::max(*pY, OcArrowRange * 32.0f * 2.0f);
++	};
++
+ 	// initialize dummy vital when first connected
+ 	if(Client()->DummyConnected() && !m_LastDummyConnected)
+ 	{
+ 		{
+ 			CNetMsg_Cl_ShowDistance Msg;
+ 			float x, y;
+-			Graphics()->CalcScreenParams(Graphics()->ScreenAspect(), ShowDistanceZoom, &x, &y);
++			CalcShowDistance(&x, &y);
+ 			Msg.m_X = x;
+ 			Msg.m_Y = y;
+ 			CMsgPacker Packer(&Msg);
+@@ -2358,11 +2368,11 @@ void CGameClient::OnNewSnapshot(bool DummySwapped)
+ 	}
+ 
+ 	// send show distance
+-	if(ShowDistanceZoom != m_LastShowDistanceZoom || Graphics()->ScreenAspect() != m_LastScreenAspect)
++	if(ShowDistanceZoom != m_LastShowDistanceZoom || Graphics()->ScreenAspect() != m_LastScreenAspect || OcArrowRange != m_LastOcArrowRange)
+ 	{
+ 		CNetMsg_Cl_ShowDistance Msg;
+ 		float x, y;
+-		Graphics()->CalcScreenParams(Graphics()->ScreenAspect(), ShowDistanceZoom, &x, &y);
++		CalcShowDistance(&x, &y);
+ 		Msg.m_X = x;
+ 		Msg.m_Y = y;
+ 		Client()->ChecksumData()->m_Zoom = ShowDistanceZoom;
+@@ -2390,6 +2400,7 @@ void CGameClient::OnNewSnapshot(bool DummySwapped)
+ 	}
+ 
+ 	m_LastShowDistanceZoom = ShowDistanceZoom;
++	m_LastOcArrowRange = OcArrowRange;
+ 	m_LastZoom = Zoom;
+ 	m_LastScreenAspect = Graphics()->ScreenAspect();
+ 	m_LastDeadzone = Deadzone;
+diff --git a/src/game/client/gameclient.h b/src/game/client/gameclient.h
+index 257bf13..0a2e1c3 100644
+--- a/src/game/client/gameclient.h
++++ b/src/game/client/gameclient.h
+@@ -58,6 +58,7 @@
+ #include "components/motd.h"
+ #include "components/multiview.h"
+ #include "components/nameplates.h"
++#include "components/o_client.h"
+ #include "components/particles.h"
+ #include "components/players.h"
+ #include "components/race_demo.h"
+@@ -183,6 +184,7 @@ public:
+ 
+ 	CPlayers m_Players;
+ 	CNamePlates m_NamePlates;
++	COClient m_OClient;
+ 	CFreezeBars m_FreezeBars;
+ 	CItems m_Items;
+ 	CMapImages m_MapImages;
+@@ -964,6 +966,7 @@ private:
+ 	CTuningParams *TuningList() { return m_aTuningList; }
+ 
+ 	float m_LastShowDistanceZoom;
++	int m_LastOcArrowRange = 0;
+ 	float m_LastZoom;
+ 	float m_LastScreenAspect;
+ 	float m_LastDeadzone;

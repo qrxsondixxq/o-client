@@ -1,0 +1,41 @@
+name: Build O-Client
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Get O-Client patch
+        uses: actions/checkout@v5
+        with:
+          path: patch
+
+      - name: Get DDNet sources
+        uses: actions/checkout@v5
+        with:
+          repository: ddnet/ddnet
+          ref: a623a2a8f9e72b66af0330b31c987c467a50f99f
+          path: ddnet
+          submodules: recursive
+
+      - name: Apply patch
+        working-directory: ddnet
+        run: git apply --ignore-whitespace ../patch/o-client.patch
+
+      - name: Build
+        working-directory: ddnet
+        run: |
+          mkdir release
+          cd release
+          cmake -A x64 -DCMAKE_BUILD_TYPE=Release ..
+          cmake --build . --config Release --target package_default
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: O-Client-win64
+          path: ddnet/release/*.zip
