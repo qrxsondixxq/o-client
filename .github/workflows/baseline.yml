@@ -1,0 +1,35 @@
+name: Build O-Client baseline
+
+on:
+  push:
+    branches: ["feature/visuals-localization"]
+    paths:
+      - ".github/workflows/baseline.yml"
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Get DDNet sources
+        uses: actions/checkout@v5
+        with:
+          repository: ddnet/ddnet
+          ref: a623a2a8f9e72b66af0330b31c987c467a50f99
+          path: ddnet
+          submodules: recursive
+
+      - name: Build unmodified client
+        working-directory: ddnet
+        run: |
+          mkdir release
+          cd release
+          cmake -A x64 -DCMAKE_BUILD_TYPE=Release -DCLIENT_EXECUTABLE=O-Client ..
+          cmake --build . --config Release --target package_default
+
+      - name: Upload baseline
+        uses: actions/upload-artifact@v4
+        with:
+          name: O-Client-win64-baseline
+          path: ddnet/release/*.zip
+          if-no-files-found: error
